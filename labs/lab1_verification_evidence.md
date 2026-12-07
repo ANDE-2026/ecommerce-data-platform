@@ -4,7 +4,7 @@
 
 - ERD DBML (tương thích `dbdiagram.io`): [`database/ecommerce_oltp.dbml`](../database/ecommerce_oltp.dbml)
 - DDL tạo schema `core`, 6 bảng, PK/FK/UNIQUE/CHECK, trigger và index: [`sql/student/01_create_oltp.sql`](../sql/student/01_create_oltp.sql)
-- Script kiểm chứng cấu trúc và từ chối dữ liệu vi phạm constraint (13 test case trong transaction rollback): [`sql/student/01_verify_oltp.sql`](../sql/student/01_verify_oltp.sql)
+- Script kiểm chứng cấu trúc và từ chối dữ liệu vi phạm constraint (15 test case trong transaction rollback): [`sql/student/01_verify_oltp.sql`](../sql/student/01_verify_oltp.sql)
 - Tài liệu bằng chứng kiểm tra: [`labs/lab1_verification_evidence.md`](./lab1_verification_evidence.md)
 
 ---
@@ -53,22 +53,24 @@ Chạy 2 lần liên tiếp đều thoát với exit code `0` (lần 2 hiển th
 (6 rows)
 ```
 
-### 3.2. Kiểm tra đúng 5 quan hệ Foreign Key
+### 3.2. Kiểm tra đúng 6 quan hệ Foreign Key
 ```text
-    constraint_name     |   source_table   | source_column |  target_table   | target_column 
-------------------------+------------------+---------------+-----------------+---------------
- fk_order_items_order   | core.order_items | order_id      | core.orders     | order_id
- fk_order_items_product | core.order_items | product_id    | core.products   | product_id
- fk_orders_customer     | core.orders      | customer_id   | core.customers  | customer_id
- fk_payments_order      | core.payments    | order_id      | core.orders     | order_id
- fk_products_category   | core.products    | category_id   | core.categories | category_id
-(5 rows)
+    constraint_name     |   source_table   |   source_column    |  target_table   | target_column 
+------------------------+------------------+--------------------+-----------------+---------------
+ fk_categories_parent   | core.categories  | parent_category_id | core.categories | category_id
+ fk_order_items_order   | core.order_items | order_id           | core.orders     | order_id
+ fk_order_items_product | core.order_items | product_id         | core.products   | product_id
+ fk_orders_customer     | core.orders      | customer_id        | core.customers  | customer_id
+ fk_payments_order      | core.payments    | order_id           | core.orders     | order_id
+ fk_products_category   | core.products    | category_id        | core.categories | category_id
+(6 rows)
 ```
 
-### 3.3. Danh sách PK, UNIQUE và CHECK constraints (29 constraints)
+### 3.3. Danh sách PK, UNIQUE và CHECK constraints (30 constraints)
 ```text
  table_name  |        constraint_name         | constraint_type |                                                                                               constraint_definition                                                                                                
 -------------+--------------------------------+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ categories  | ck_categories_not_self_parent  | CHECK           | CHECK (((parent_category_id IS NULL) OR ((parent_category_id)::text <> (category_id)::text)))
  categories  | pk_categories                  | PRIMARY KEY     | PRIMARY KEY (category_id)
  categories  | uq_categories_name             | UNIQUE          | UNIQUE (category_name)
  customers   | ck_customers_email_format      | CHECK           | CHECK (((email)::text ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'::text))
@@ -98,16 +100,17 @@ Chạy 2 lần liên tiếp đều thoát với exit code `0` (lần 2 hiển th
  products    | ck_products_unit_price         | CHECK           | CHECK ((unit_price >= (0)::numeric))
  products    | pk_products                    | PRIMARY KEY     | PRIMARY KEY (product_id)
  products    | uq_products_sku                | UNIQUE          | UNIQUE (sku)
-(29 rows)
+(30 rows)
 ```
 
-### 3.4. Danh sách Index trong schema `core` (30 indexes: 11 PK/UNIQUE + 19 custom index)
+### 3.4. Danh sách Index trong schema `core` (31 indexes: 11 PK/UNIQUE + 20 custom index)
 ```text
-  tablename  |          indexname           |                                                indexdef                                                 
--------------+------------------------------+---------------------------------------------------------------------------------------------------------
- categories  | idx_categories_updated_at    | CREATE INDEX idx_categories_updated_at ON core.categories USING btree (updated_at)
- categories  | pk_categories                | CREATE UNIQUE INDEX pk_categories ON core.categories USING btree (category_id)
- categories  | uq_categories_name           | CREATE UNIQUE INDEX uq_categories_name ON core.categories USING btree (category_name)
+  tablename  |             indexname             |                                                indexdef                                                 
+-------------+-----------------------------------+---------------------------------------------------------------------------------------------------------
+ categories  | idx_categories_parent_category_id | CREATE INDEX idx_categories_parent_category_id ON core.categories USING btree (parent_category_id)
+ categories  | idx_categories_updated_at         | CREATE INDEX idx_categories_updated_at ON core.categories USING btree (updated_at)
+ categories  | pk_categories                     | CREATE UNIQUE INDEX pk_categories ON core.categories USING btree (category_id)
+ categories  | uq_categories_name                | CREATE UNIQUE INDEX uq_categories_name ON core.categories USING btree (category_name)
  customers   | idx_customers_segment        | CREATE INDEX idx_customers_segment ON core.customers USING btree (customer_segment)
  customers   | idx_customers_status         | CREATE INDEX idx_customers_status ON core.customers USING btree (status)
  customers   | idx_customers_updated_at     | CREATE INDEX idx_customers_updated_at ON core.customers USING btree (updated_at)
@@ -135,14 +138,14 @@ Chạy 2 lần liên tiếp đều thoát với exit code `0` (lần 2 hiển th
  products    | idx_products_updated_at      | CREATE INDEX idx_products_updated_at ON core.products USING btree (updated_at)
  products    | pk_products                  | CREATE UNIQUE INDEX pk_products ON core.products USING btree (product_id)
  products    | uq_products_sku              | CREATE UNIQUE INDEX uq_products_sku ON core.products USING btree (sku)
-(30 rows)
+(31 rows)
 ```
 
 ---
 
 ## 4. Kiểm chứng từ chối bản ghi vi phạm constraint (`sql/student/01_verify_oltp.sql`)
 
-### 4.1. Chạy bộ 13 test case trong transaction rollback
+### 4.1. Chạy bộ 15 test case trong transaction rollback
 ```bash
 docker exec -i ecommerce-postgres psql -U de_user -d ecommerce -v ON_ERROR_STOP=1 < sql/student/01_verify_oltp.sql
 ```
@@ -154,14 +157,15 @@ Kết quả thực tế:
                 6
 (1 row)
 
-        fk_name         |   source_table   | source_column |  target_table   | target_column 
-------------------------+------------------+---------------+-----------------+---------------
- fk_order_items_order   | core.order_items | order_id      | core.orders     | order_id
- fk_order_items_product | core.order_items | product_id    | core.products   | product_id
- fk_orders_customer     | core.orders      | customer_id   | core.customers  | customer_id
- fk_payments_order      | core.payments    | order_id      | core.orders     | order_id
- fk_products_category   | core.products    | category_id   | core.categories | category_id
-(5 rows)
+        fk_name         |   source_table   |   source_column    |  target_table   | target_column 
+------------------------+------------------+--------------------+-----------------+---------------
+ fk_categories_parent   | core.categories  | parent_category_id | core.categories | category_id
+ fk_order_items_order   | core.order_items | order_id           | core.orders     | order_id
+ fk_order_items_product | core.order_items | product_id         | core.products   | product_id
+ fk_orders_customer     | core.orders      | customer_id        | core.customers  | customer_id
+ fk_payments_order      | core.payments    | order_id           | core.orders     | order_id
+ fk_products_category   | core.products    | category_id        | core.categories | category_id
+(6 rows)
 
   table_name   |           trigger_name           |     trigger_event     
 ---------------+----------------------------------+-----------------------
@@ -170,7 +174,7 @@ Kết quả thực tế:
 (2 rows)
 
 BEGIN
-INSERT 0 1
+INSERT 0 2
 INSERT 0 1
 INSERT 0 1
 INSERT 0 1
@@ -189,6 +193,8 @@ NOTICE:  PASS [10_net_amount_mismatch]: rejected (23514) - new row for relation 
 NOTICE:  PASS [11_payment_before_order]: rejected (23514) - payment_date (2026-01-15 02:59:59+00) cannot be earlier than order_date (2026-01-15 03:00:00+00) for order_id ORD000001
 NOTICE:  PASS [12_invalid_payment_method]: rejected (23514) - new row for relation "payments" violates check constraint "ck_payments_method"
 NOTICE:  PASS [13_nonexistent_order_fk]: rejected (23503) - insert or update on table "payments" violates foreign key constraint "fk_payments_order"
+NOTICE:  PASS [14_category_self_parent]: rejected (23514) - new row for relation "categories" violates check constraint "ck_categories_not_self_parent"
+NOTICE:  PASS [15_nonexistent_parent_category_fk]: rejected (23503) - insert or update on table "categories" violates foreign key constraint "fk_categories_parent"
 DO
 ROLLBACK
     table_name    | row_count 
@@ -219,7 +225,7 @@ DETAIL:  Failing row contains (CUS999999, Invalid User, invalid-email, null, sta
 
 ### Xem ERD trên dbdiagram.io
 1. Truy cập https://dbdiagram.io/d
-2. Dán toàn bộ nội dung file `database/ecommerce_oltp.dbml` (hoặc dùng **Import -> Import from DBML**) để hiển thị sơ đồ 6 bảng và 5 quan hệ FK của schema `core`.
+2. Dán toàn bộ nội dung file `database/ecommerce_oltp.dbml` (hoặc dùng **Import -> Import from DBML**) để hiển thị sơ đồ 6 bảng và 6 quan hệ FK của schema `core`.
 
 ### Kết nối DBeaver với PostgreSQL (theo `.env.example`)
 - **Host:** `localhost`

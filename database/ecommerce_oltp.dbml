@@ -13,6 +13,7 @@ Project ecommerce_oltp {
 Table core.categories {
   category_id varchar(20) [pk, note: 'Business ID format: CAT001']
   category_name varchar(100) [not null, unique]
+  parent_category_id varchar(20) [note: 'Nullable self-FK to core.categories.category_id; CHECK: parent_category_id <> category_id']
   description text
   is_active boolean [not null, default: true]
   source_system varchar(50) [not null, default: 'oltp']
@@ -21,10 +22,11 @@ Table core.categories {
   updated_at timestamptz [not null, default: `now()`]
 
   Indexes {
+    parent_category_id [name: 'idx_categories_parent_category_id']
     updated_at [name: 'idx_categories_updated_at']
   }
 
-  Note: 'Product catalog categories.'
+  Note: 'Product catalog categories supporting optional parent-child hierarchy.'
 }
 
 Table core.customers {
@@ -148,6 +150,7 @@ Table core.payments {
   Note: 'Order payment attempts; payment_date must be >= order.order_date.'
 }
 
+Ref fk_categories_parent: core.categories.parent_category_id > core.categories.category_id
 Ref fk_products_category: core.products.category_id > core.categories.category_id
 Ref fk_orders_customer: core.orders.customer_id > core.customers.customer_id
 Ref fk_order_items_order: core.order_items.order_id > core.orders.order_id

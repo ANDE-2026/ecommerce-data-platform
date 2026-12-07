@@ -9,17 +9,23 @@ CREATE SCHEMA IF NOT EXISTS core;
 -- =============================================================================
 
 CREATE TABLE IF NOT EXISTS core.categories (
-    category_id   VARCHAR(20)  NOT NULL,
-    category_name VARCHAR(100) NOT NULL,
-    description   TEXT,
-    is_active     BOOLEAN      NOT NULL DEFAULT TRUE,
-    source_system VARCHAR(50)  NOT NULL DEFAULT 'oltp',
-    ingested_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
-    created_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
-    updated_at    TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    category_id        VARCHAR(20)  NOT NULL,
+    category_name      VARCHAR(100) NOT NULL,
+    parent_category_id VARCHAR(20),
+    description        TEXT,
+    is_active          BOOLEAN      NOT NULL DEFAULT TRUE,
+    source_system      VARCHAR(50)  NOT NULL DEFAULT 'oltp',
+    ingested_at        TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    created_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
 
     CONSTRAINT pk_categories PRIMARY KEY (category_id),
-    CONSTRAINT uq_categories_name UNIQUE (category_name)
+    CONSTRAINT uq_categories_name UNIQUE (category_name),
+    CONSTRAINT fk_categories_parent FOREIGN KEY (parent_category_id)
+        REFERENCES core.categories (category_id),
+    CONSTRAINT ck_categories_not_self_parent CHECK (
+        parent_category_id IS NULL OR parent_category_id <> category_id
+    )
 );
 
 CREATE TABLE IF NOT EXISTS core.customers (
@@ -225,7 +231,10 @@ CREATE TRIGGER trg_check_order_date_vs_payments
 -- 3. Indexes
 -- =============================================================================
 
--- Foreign key indexes (5)
+-- Foreign key indexes (6)
+CREATE INDEX IF NOT EXISTS idx_categories_parent_category_id
+    ON core.categories (parent_category_id);
+
 CREATE INDEX IF NOT EXISTS idx_products_category_id
     ON core.products (category_id);
 
@@ -300,7 +309,7 @@ WHERE table_schema = 'core'
   AND table_type = 'BASE TABLE'
 ORDER BY table_name;
 
--- 4.2 Verify all 5 foreign key relationships in schema core
+-- 4.2 Verify all 6 foreign key relationships in schema core
 SELECT
     c.conname                                   AS constraint_name,
     src_ns.nspname || '.' || src_tbl.relname    AS source_table,

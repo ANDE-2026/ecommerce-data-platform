@@ -2,7 +2,7 @@
 -- Tất cả dữ liệu thử nghiệm nằm trong transaction và ROLLBACK ở cuối để đảm bảo bảng trống.
 
 -- =============================================================================
--- 1. Structural Verification (6 tables, 5 FKs, 2 Triggers)
+-- 1. Structural Verification (6 tables, 6 FKs, 2 Triggers)
 -- =============================================================================
 
 SELECT
@@ -45,9 +45,11 @@ ORDER BY table_name, trigger_name;
 
 BEGIN;
 
--- Baseline valid records
-INSERT INTO core.categories (category_id, category_name, description)
-VALUES ('CAT001', 'Electronics', 'Devices and gadgets');
+-- Baseline valid records (including root and child categories)
+INSERT INTO core.categories (category_id, category_name, parent_category_id, description)
+VALUES
+    ('CAT001', 'Electronics', NULL, 'Devices and gadgets'),
+    ('CAT002', 'Accessories', 'CAT001', 'Electronic accessories');
 
 INSERT INTO core.customers (customer_id, full_name, email, phone, city)
 VALUES ('CUS000001', 'Nguyen Van A', 'nguyenvana@example.com', '0901234567', 'Ho Chi Minh');
@@ -82,7 +84,7 @@ VALUES (
     650000.00, 'TXN-000001'
 );
 
--- 13 negative test cases
+-- 15 negative test cases
 DO $$
 BEGIN
     -- 1. Invalid email format (core.customers)
@@ -261,6 +263,26 @@ BEGIN
     EXCEPTION
         WHEN foreign_key_violation THEN
             RAISE NOTICE 'PASS [13_nonexistent_order_fk]: rejected (%) - %', SQLSTATE, SQLERRM;
+    END;
+
+    -- 14. Self-parent category (core.categories)
+    BEGIN
+        INSERT INTO core.categories (category_id, category_name, parent_category_id)
+        VALUES ('CAT999', 'Self Parent Category', 'CAT999');
+        RAISE EXCEPTION 'FAIL [14_category_self_parent]: invalid record was NOT rejected';
+    EXCEPTION
+        WHEN check_violation THEN
+            RAISE NOTICE 'PASS [14_category_self_parent]: rejected (%) - %', SQLSTATE, SQLERRM;
+    END;
+
+    -- 15. Nonexistent parent_category_id FK (core.categories)
+    BEGIN
+        INSERT INTO core.categories (category_id, category_name, parent_category_id)
+        VALUES ('CAT998', 'Orphan Child Category', 'CAT999');
+        RAISE EXCEPTION 'FAIL [15_nonexistent_parent_category_fk]: invalid record was NOT rejected';
+    EXCEPTION
+        WHEN foreign_key_violation THEN
+            RAISE NOTICE 'PASS [15_nonexistent_parent_category_fk]: rejected (%) - %', SQLSTATE, SQLERRM;
     END;
 END
 $$;
