@@ -1,0 +1,432 @@
+{
+  "input_dir": "data/incremental/day_2026-07-01",
+  "datasets": {
+    "customers": {
+      "source_file": "customers_daily.csv",
+      "raw_profile": {
+        "rows": 100,
+        "columns": [
+          "customer_id",
+          "full_name",
+          "email",
+          "phone",
+          "city",
+          "customer_segment",
+          "status",
+          "source_system",
+          "created_at",
+          "updated_at"
+        ],
+        "column_count": 10,
+        "missing": {
+          "customer_id": 0,
+          "full_name": 0,
+          "email": 0,
+          "phone": 0,
+          "city": 0,
+          "customer_segment": 0,
+          "status": 0,
+          "source_system": 0,
+          "created_at": 0,
+          "updated_at": 0
+        },
+        "total_missing": 0,
+        "duplicate_rows": 0,
+        "dtypes": {
+          "customer_id": "object",
+          "full_name": "object",
+          "email": "object",
+          "phone": "object",
+          "city": "object",
+          "customer_segment": "object",
+          "status": "object",
+          "source_system": "object",
+          "created_at": "object",
+          "updated_at": "object"
+        },
+        "dataset": "customers"
+      },
+      "normalized_profile": {
+        "rows": 100,
+        "columns": [
+          "customer_id",
+          "full_name",
+          "email",
+          "phone",
+          "city",
+          "customer_segment",
+          "status",
+          "source_system",
+          "created_at",
+          "updated_at"
+        ],
+        "column_count": 10,
+        "missing": {
+          "customer_id": 0,
+          "full_name": 0,
+          "email": 0,
+          "phone": 0,
+          "city": 0,
+          "customer_segment": 0,
+          "status": 0,
+          "source_system": 0,
+          "created_at": 0,
+          "updated_at": 0
+        },
+        "total_missing": 0,
+        "duplicate_rows": 0,
+        "dtypes": {
+          "customer_id": "object",
+          "full_name": "object",
+          "email": "object",
+          "phone": "object",
+          "city": "object",
+          "customer_segment": "object",
+          "status": "object",
+          "source_system": "object",
+          "created_at": "datetime64[ns, Asia/Ho_Chi_Minh]",
+          "updated_at": "datetime64[ns, Asia/Ho_Chi_Minh]"
+        },
+        "dataset": "customers"
+      }
+    },
+    "products": {
+      "source_file": "products_daily.csv",
+      "raw_profile": {
+        "rows": 50,
+        "columns": [
+          "product_id",
+          "category_id",
+          "product_name",
+          "unit_price",
+          "cost_price",
+          "status",
+          "source_system",
+          "created_at",
+          "updated_at"
+        ],
+        "column_count": 9,
+        "missing": {
+          "product_id": 0,
+          "category_id": 0,
+          "product_name": 0,
+          "unit_price": 0,
+          "cost_price": 0,
+          "status": 0,
+          "source_system": 0,
+          "created_at": 0,
+          "updated_at": 0
+        },
+        "total_missing": 0,
+        "duplicate_rows": 0,
+        "dtypes": {
+          "product_id": "object",
+          "category_id": "object",
+          "product_name": "object",
+          "unit_price": "object",
+          "cost_price": "object",
+          "status": "object",
+          "source_system": "object",
+          "created_at": "object",
+          "updated_at": "object"
+        },
+        "dataset": "products"
+      },
+      "normalized_profile": {
+        "rows": 50,
+        "columns": [
+          "product_id",
+          "category_id",
+          "product_name",
+          "unit_price",
+          "cost_price",
+          "status",
+          "source_system",
+          "created_at",
+          "updated_at"
+        ],
+        "column_count": 9,
+        "missing": {
+          "product_id": 0,
+          "category_id": 0,
+          "product_name": 0,
+          "unit_price": 0,
+          "cost_price": 0,
+          "status": 0,
+          "source_system": 0,
+          "created_at": 0,
+          "updated_at": 0
+        },
+        "total_missing": 0,
+        "duplicate_rows": 0,
+        "dtypes": {
+          "product_id": "object",
+          "category_id": "object",
+          "product_name": "object",
+          "unit_price": "float64",
+          "cost_price": "float64",
+          "status": "object",
+          "source_system": "object",
+          "created_at": "datetime64[ns, Asia/Ho_Chi_Minh]",
+          "updated_at": "datetime64[ns, Asia/Ho_Chi_Minh]"
+        },
+        "dataset": "products"
+      }
+    },
+    "orders": {
+      "source_file": "orders_daily.csv",
+      "raw_profile": {
+        "rows": 600,
+        "columns": [
+          "order_id",
+          "customer_id",
+          "order_date",
+          "status",
+          "shipping_city",
+          "channel",
+          "order_total",
+          "source_system",
+          "created_at",
+          "updated_at"
+        ],
+        "column_count": 10,
+        "missing": {
+          "order_id": 0,
+          "customer_id": 0,
+          "order_date": 0,
+          "status": 0,
+          "shipping_city": 0,
+          "channel": 0,
+          "order_total": 0,
+          "source_system": 0,
+          "created_at": 0,
+          "updated_at": 0
+        },
+        "total_missing": 0,
+        "duplicate_rows": 0,
+        "dtypes": {
+          "order_id": "object",
+          "customer_id": "object",
+          "order_date": "object",
+          "status": "object",
+          "shipping_city": "object",
+          "channel": "object",
+          "order_total": "object",
+          "source_system": "object",
+          "created_at": "object",
+          "updated_at": "object"
+        },
+        "dataset": "orders"
+      },
+      "normalized_profile": {
+        "rows": 600,
+        "columns": [
+          "order_id",
+          "customer_id",
+          "order_date",
+          "status",
+          "shipping_city",
+          "channel",
+          "order_total",
+          "source_system",
+          "created_at",
+          "updated_at"
+        ],
+        "column_count": 10,
+        "missing": {
+          "order_id": 0,
+          "customer_id": 0,
+          "order_date": 0,
+          "status": 0,
+          "shipping_city": 0,
+          "channel": 0,
+          "order_total": 0,
+          "source_system": 0,
+          "created_at": 0,
+          "updated_at": 0
+        },
+        "total_missing": 0,
+        "duplicate_rows": 0,
+        "dtypes": {
+          "order_id": "object",
+          "customer_id": "object",
+          "order_date": "datetime64[ns, Asia/Ho_Chi_Minh]",
+          "status": "object",
+          "shipping_city": "object",
+          "channel": "object",
+          "order_total": "float64",
+          "source_system": "object",
+          "created_at": "datetime64[ns, Asia/Ho_Chi_Minh]",
+          "updated_at": "datetime64[ns, Asia/Ho_Chi_Minh]"
+        },
+        "dataset": "orders"
+      }
+    },
+    "order_items": {
+      "source_file": "order_items_daily.csv",
+      "raw_profile": {
+        "rows": 1533,
+        "columns": [
+          "order_item_id",
+          "order_id",
+          "product_id",
+          "quantity",
+          "unit_price",
+          "discount_amount",
+          "source_system",
+          "created_at",
+          "updated_at"
+        ],
+        "column_count": 9,
+        "missing": {
+          "order_item_id": 0,
+          "order_id": 0,
+          "product_id": 0,
+          "quantity": 0,
+          "unit_price": 0,
+          "discount_amount": 0,
+          "source_system": 0,
+          "created_at": 0,
+          "updated_at": 0
+        },
+        "total_missing": 0,
+        "duplicate_rows": 0,
+        "dtypes": {
+          "order_item_id": "object",
+          "order_id": "object",
+          "product_id": "object",
+          "quantity": "object",
+          "unit_price": "object",
+          "discount_amount": "object",
+          "source_system": "object",
+          "created_at": "object",
+          "updated_at": "object"
+        },
+        "dataset": "order_items"
+      },
+      "normalized_profile": {
+        "rows": 1533,
+        "columns": [
+          "order_item_id",
+          "order_id",
+          "product_id",
+          "quantity",
+          "unit_price",
+          "discount_amount",
+          "source_system",
+          "created_at",
+          "updated_at"
+        ],
+        "column_count": 9,
+        "missing": {
+          "order_item_id": 0,
+          "order_id": 0,
+          "product_id": 0,
+          "quantity": 0,
+          "unit_price": 0,
+          "discount_amount": 0,
+          "source_system": 0,
+          "created_at": 0,
+          "updated_at": 0
+        },
+        "total_missing": 0,
+        "duplicate_rows": 0,
+        "dtypes": {
+          "order_item_id": "object",
+          "order_id": "object",
+          "product_id": "object",
+          "quantity": "Int64",
+          "unit_price": "float64",
+          "discount_amount": "float64",
+          "source_system": "object",
+          "created_at": "datetime64[ns, Asia/Ho_Chi_Minh]",
+          "updated_at": "datetime64[ns, Asia/Ho_Chi_Minh]"
+        },
+        "dataset": "order_items"
+      }
+    },
+    "payments": {
+      "source_file": "payments_daily.json",
+      "raw_profile": {
+        "rows": 536,
+        "columns": [
+          "payment_id",
+          "order_id",
+          "payment_date",
+          "payment_method",
+          "payment_status",
+          "amount",
+          "source_system",
+          "created_at",
+          "updated_at"
+        ],
+        "column_count": 9,
+        "missing": {
+          "payment_id": 0,
+          "order_id": 0,
+          "payment_date": 0,
+          "payment_method": 0,
+          "payment_status": 0,
+          "amount": 0,
+          "source_system": 0,
+          "created_at": 0,
+          "updated_at": 0
+        },
+        "total_missing": 0,
+        "duplicate_rows": 0,
+        "dtypes": {
+          "payment_id": "object",
+          "order_id": "object",
+          "payment_date": "object",
+          "payment_method": "object",
+          "payment_status": "object",
+          "amount": "object",
+          "source_system": "object",
+          "created_at": "object",
+          "updated_at": "object"
+        },
+        "dataset": "payments"
+      },
+      "normalized_profile": {
+        "rows": 536,
+        "columns": [
+          "payment_id",
+          "order_id",
+          "payment_date",
+          "payment_method",
+          "payment_status",
+          "amount",
+          "source_system",
+          "created_at",
+          "updated_at"
+        ],
+        "column_count": 9,
+        "missing": {
+          "payment_id": 0,
+          "order_id": 0,
+          "payment_date": 0,
+          "payment_method": 0,
+          "payment_status": 0,
+          "amount": 0,
+          "source_system": 0,
+          "created_at": 0,
+          "updated_at": 0
+        },
+        "total_missing": 0,
+        "duplicate_rows": 0,
+        "dtypes": {
+          "payment_id": "object",
+          "order_id": "object",
+          "payment_date": "datetime64[ns, Asia/Ho_Chi_Minh]",
+          "payment_method": "object",
+          "payment_status": "object",
+          "amount": "float64",
+          "source_system": "object",
+          "created_at": "datetime64[ns, Asia/Ho_Chi_Minh]",
+          "updated_at": "datetime64[ns, Asia/Ho_Chi_Minh]"
+        },
+        "dataset": "payments"
+      }
+    }
+  }
+}

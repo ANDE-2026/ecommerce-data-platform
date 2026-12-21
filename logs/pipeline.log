@@ -1,0 +1,50 @@
+2026-12-21 14:06:35 | INFO     | pipeline | Starting Session 5 ingestion & profiling for data/incremental/day_2026-07-01
+2026-12-21 14:06:35 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://localhost:8000", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2026-12-21 14:06:35 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2026-12-21 14:06:35 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2026-12-21 14:06:35 | INFO     | pipeline | Read orders_daily.csv: 600 rows, 10 columns
+2026-12-21 14:06:35 | INFO     | pipeline | Read order_items_daily.csv: 1533 rows, 9 columns
+2026-12-21 14:06:35 | INFO     | pipeline | Read payments_daily.json: 536 rows, 9 columns
+2026-12-21 14:06:35 | INFO     | pipeline | Dataset 'customers' profiled & normalized: rows=100, cols=10, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2026-12-21 14:06:35 | INFO     | pipeline | Dataset 'products' profiled & normalized: rows=50, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2026-12-21 14:06:35 | INFO     | pipeline | Dataset 'orders' profiled & normalized: rows=600, cols=10, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2026-12-21 14:06:35 | INFO     | pipeline | Dataset 'order_items' profiled & normalized: rows=1533, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2026-12-21 14:06:35 | INFO     | pipeline | Dataset 'payments' profiled & normalized: rows=536, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2026-12-21 14:06:35 | INFO     | pipeline | Saved profiling report to /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/day_2026-07-01_profile.json
+2026-12-21 14:07:24 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2026-12-21 14:07:24 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2026-12-21 14:07:24 | INFO     | pipeline | Read orders_daily.csv: 600 rows, 10 columns
+2026-12-21 14:07:24 | INFO     | pipeline | Read order_items_daily.csv: 1533 rows, 9 columns
+2026-12-21 14:07:24 | INFO     | pipeline | Read payments_daily.json: 536 rows, 9 columns
+2026-12-21 14:07:24 | ERROR    | pipeline | Dataset file not found: /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-262/test_read_dataset_errors0/missing.csv
+2026-12-21 14:07:24 | ERROR    | pipeline | Failed to parse dataset file: /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-262/test_read_dataset_errors0/broken.json
+Traceback (most recent call last):
+  File "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/src/extract_files.py", line 33, in read_dataset
+    payload = json.load(fh)
+              ^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+2026-12-21 14:07:24 | INFO     | pipeline | Starting Session 5 ingestion & profiling for data/incremental/day_2026-07-01
+2026-12-21 14:07:24 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://localhost:8000", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2026-12-21 14:07:24 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2026-12-21 14:07:24 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2026-12-21 14:07:24 | INFO     | pipeline | Read orders_daily.csv: 600 rows, 10 columns
+2026-12-21 14:07:24 | INFO     | pipeline | Read order_items_daily.csv: 1533 rows, 9 columns
+2026-12-21 14:07:24 | INFO     | pipeline | Read payments_daily.json: 536 rows, 9 columns
+2026-12-21 14:07:24 | INFO     | pipeline | Dataset 'customers' profiled & normalized: rows=100, cols=10, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2026-12-21 14:07:24 | INFO     | pipeline | Dataset 'products' profiled & normalized: rows=50, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2026-12-21 14:07:24 | INFO     | pipeline | Dataset 'orders' profiled & normalized: rows=600, cols=10, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2026-12-21 14:07:24 | INFO     | pipeline | Dataset 'order_items' profiled & normalized: rows=1533, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2026-12-21 14:07:24 | INFO     | pipeline | Dataset 'payments' profiled & normalized: rows=536, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2026-12-21 14:07:24 | INFO     | pipeline | Saved profiling report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-262/test_normalize_does_not_modify0/profile.json

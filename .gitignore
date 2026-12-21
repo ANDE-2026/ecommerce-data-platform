@@ -4,3 +4,8 @@ keys/*
 
 docs/*
 !docs/*.md
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
