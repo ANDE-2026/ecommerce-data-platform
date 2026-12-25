@@ -48,3 +48,115 @@ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes:
 2026-12-21 14:07:24 | INFO     | pipeline | Dataset 'order_items' profiled & normalized: rows=1533, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
 2026-12-21 14:07:24 | INFO     | pipeline | Dataset 'payments' profiled & normalized: rows=536, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
 2026-12-21 14:07:24 | INFO     | pipeline | Saved profiling report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-262/test_normalize_does_not_modify0/profile.json
+2026-12-25 09:44:54 | INFO     | pipeline | Starting Session 6 API ingestion run_id=session06_run1
+2026-12-25 09:44:54 | INFO     | pipeline | Loaded config: {'root': '/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform', 'database_url': 'postgresql+psycopg://de_user:***@localhost:5432/ecommerce', 'api_url': 'http://localhost:8000', 'api_key': '***', 'raw_dir': '/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw', 'reject_dir': '/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject', 'metadata_dir': '/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata', 'report_dir': '/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports', 'log_dir': '/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs'}
+2026-12-25 09:44:54 | INFO     | pipeline | API health check succeeded: {'status': 'ok'}
+2026-12-25 09:44:54 | INFO     | pipeline | Preflight checks passed: api_health={'status': 'ok'}, db_ping=1
+2026-12-25 09:44:54 | INFO     | pipeline | Saved RAW API artifact for 'customers': /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw/session06_run1/customers.json (1 pages, 100 records)
+2026-12-25 09:44:54 | INFO     | pipeline | Fetched 'customers' (/customers): 100 records across 1 page(s) (updated_after=None)
+2026-12-25 09:44:54 | INFO     | pipeline | Upserted core.customers: input=100, deduped=100, inserted=50, updated=50
+2026-12-25 09:44:54 | INFO     | pipeline | Saved RAW API artifact for 'products': /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw/session06_run1/products.json (1 pages, 50 records)
+2026-12-25 09:44:54 | INFO     | pipeline | Fetched 'products' (/products): 50 records across 1 page(s) (updated_after=None)
+2026-12-25 09:44:54 | INFO     | pipeline | Upserted core.products: input=50, deduped=50, inserted=20, updated=30
+2026-12-25 09:44:54 | INFO     | pipeline | Saved RAW API artifact for 'orders': /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw/session06_run1/orders.json (6 pages, 600 records)
+2026-12-25 09:44:54 | INFO     | pipeline | Fetched 'orders' (/orders): 600 records across 6 page(s) (updated_after=None)
+2026-12-25 09:44:54 | INFO     | pipeline | Upserted core.orders: input=600, deduped=600, inserted=600, updated=0
+2026-12-25 09:44:54 | INFO     | pipeline | Saved RAW API artifact for 'order_items': /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw/session06_run1/order_items.json (16 pages, 1533 records)
+2026-12-25 09:44:54 | INFO     | pipeline | Fetched 'order_items' (/order-items): 1533 records across 16 page(s) (updated_after=None)
+2026-12-25 09:44:54 | INFO     | pipeline | Upserted core.order_items: input=1533, deduped=1533, inserted=1533, updated=0
+2026-12-25 09:44:54 | INFO     | pipeline | Saved RAW API artifact for 'payments': /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw/session06_run1/payments.json (6 pages, 536 records)
+2026-12-25 09:44:54 | INFO     | pipeline | Fetched 'payments' (/payments): 536 records across 6 page(s) (updated_after=None)
+2026-12-25 09:44:55 | INFO     | pipeline | Upserted core.payments: input=536, deduped=536, inserted=536, updated=0
+2026-12-25 09:44:55 | INFO     | pipeline | Saved checkpoint state to /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata/pipeline_state.json (run_id=session06_run1, status=success)
+2026-12-25 09:44:55 | INFO     | pipeline | Completed Session 6 API ingestion run_id=session06_run1 | counts_before={'customers': 1000, 'products': 500, 'orders': 5000, 'order_items': 12717, 'payments': 4517} | counts_after={'customers': 1050, 'products': 520, 'orders': 5600, 'order_items': 14250, 'payments': 5053}
+2026-12-25 09:45:25 | ERROR    | pipeline | API authentication failed for http://localhost:8000/orders (HTTP 401): Invalid API key
+2026-12-25 09:45:25 | INFO     | pipeline | Starting Session 6 API ingestion run_id=session06_run2_idempotency
+2026-12-25 09:45:25 | INFO     | pipeline | Loaded config: {'root': '/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform', 'database_url': 'postgresql+psycopg://de_user:***@localhost:5432/ecommerce', 'api_url': 'http://localhost:8000', 'api_key': '***', 'raw_dir': '/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw', 'reject_dir': '/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject', 'metadata_dir': '/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata', 'report_dir': '/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports', 'log_dir': '/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs'}
+2026-12-25 09:45:25 | INFO     | pipeline | API health check succeeded: {'status': 'ok'}
+2026-12-25 09:45:25 | INFO     | pipeline | Preflight checks passed: api_health={'status': 'ok'}, db_ping=1
+2026-12-25 09:45:25 | INFO     | pipeline | Saved RAW API artifact for 'customers': /var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/tmpvd59hilx/session06_run2_idempotency/customers.json (1 pages, 100 records)
+2026-12-25 09:45:25 | INFO     | pipeline | Fetched 'customers' (/customers): 100 records across 1 page(s) (updated_after=None)
+2026-12-25 09:45:25 | INFO     | pipeline | Upserted core.customers: input=100, deduped=100, inserted=0, updated=100
+2026-12-25 09:45:25 | INFO     | pipeline | Saved RAW API artifact for 'products': /var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/tmpvd59hilx/session06_run2_idempotency/products.json (1 pages, 50 records)
+2026-12-25 09:45:25 | INFO     | pipeline | Fetched 'products' (/products): 50 records across 1 page(s) (updated_after=None)
+2026-12-25 09:45:25 | INFO     | pipeline | Upserted core.products: input=50, deduped=50, inserted=0, updated=50
+2026-12-25 09:45:25 | INFO     | pipeline | Saved RAW API artifact for 'orders': /var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/tmpvd59hilx/session06_run2_idempotency/orders.json (6 pages, 600 records)
+2026-12-25 09:45:25 | INFO     | pipeline | Fetched 'orders' (/orders): 600 records across 6 page(s) (updated_after=None)
+2026-12-25 09:45:25 | INFO     | pipeline | Upserted core.orders: input=600, deduped=600, inserted=0, updated=600
+2026-12-25 09:45:25 | INFO     | pipeline | Saved RAW API artifact for 'order_items': /var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/tmpvd59hilx/session06_run2_idempotency/order_items.json (16 pages, 1533 records)
+2026-12-25 09:45:25 | INFO     | pipeline | Fetched 'order_items' (/order-items): 1533 records across 16 page(s) (updated_after=None)
+2026-12-25 09:45:25 | INFO     | pipeline | Upserted core.order_items: input=1533, deduped=1533, inserted=0, updated=1533
+2026-12-25 09:45:25 | INFO     | pipeline | Saved RAW API artifact for 'payments': /var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/tmpvd59hilx/session06_run2_idempotency/payments.json (6 pages, 536 records)
+2026-12-25 09:45:25 | INFO     | pipeline | Fetched 'payments' (/payments): 536 records across 6 page(s) (updated_after=None)
+2026-12-25 09:45:25 | INFO     | pipeline | Upserted core.payments: input=536, deduped=536, inserted=0, updated=536
+2026-12-25 09:45:25 | INFO     | pipeline | Completed Session 6 API ingestion run_id=session06_run2_idempotency | counts_before={'customers': 1050, 'products': 520, 'orders': 5600, 'order_items': 14250, 'payments': 5053} | counts_after={'customers': 1050, 'products': 520, 'orders': 5600, 'order_items': 14250, 'payments': 5053}
+2026-12-25 09:45:25 | INFO     | pipeline | Fetched 'customers' (/customers): 0 records across 1 page(s) (updated_after=2026-07-01T09:59:00+07:00)
+2026-12-25 09:45:25 | INFO     | pipeline | Fetched 'products' (/products): 0 records across 1 page(s) (updated_after=2026-07-01T10:40:00+07:00)
+2026-12-25 09:45:25 | INFO     | pipeline | Fetched 'orders' (/orders): 0 records across 1 page(s) (updated_after=2026-07-02T01:44:00+07:00)
+2026-12-25 09:45:25 | INFO     | pipeline | Fetched 'order_items' (/order-items): 0 records across 1 page(s) (updated_after=2026-07-01T22:59:00+07:00)
+2026-12-25 09:45:25 | INFO     | pipeline | Fetched 'payments' (/payments): 0 records across 1 page(s) (updated_after=2026-07-02T03:22:00+07:00)
+2026-12-25 09:46:37 | INFO     | pipeline | API health check succeeded: {'status': 'ok'}
+2026-12-25 09:46:37 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2026-12-25 09:46:37 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2026-12-25 09:46:37 | INFO     | pipeline | Read orders_daily.csv: 600 rows, 10 columns
+2026-12-25 09:46:37 | INFO     | pipeline | Read order_items_daily.csv: 1533 rows, 9 columns
+2026-12-25 09:46:37 | INFO     | pipeline | Read payments_daily.json: 536 rows, 9 columns
+2026-12-25 09:46:37 | ERROR    | pipeline | Dataset file not found: /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_read_dataset_errors0/missing.csv
+2026-12-25 09:46:37 | ERROR    | pipeline | Failed to parse dataset file: /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_read_dataset_errors0/broken.json
+Traceback (most recent call last):
+  File "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/src/extract_files.py", line 33, in read_dataset
+    payload = json.load(fh)
+              ^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+2026-12-25 09:46:37 | INFO     | pipeline | Starting Session 5 ingestion & profiling for data/incremental/day_2026-07-01
+2026-12-25 09:46:37 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://localhost:8000", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2026-12-25 09:46:37 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2026-12-25 09:46:37 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2026-12-25 09:46:37 | INFO     | pipeline | Read orders_daily.csv: 600 rows, 10 columns
+2026-12-25 09:46:37 | INFO     | pipeline | Read order_items_daily.csv: 1533 rows, 9 columns
+2026-12-25 09:46:37 | INFO     | pipeline | Read payments_daily.json: 536 rows, 9 columns
+2026-12-25 09:46:37 | INFO     | pipeline | Dataset 'customers' profiled & normalized: rows=100, cols=10, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2026-12-25 09:46:37 | INFO     | pipeline | Dataset 'products' profiled & normalized: rows=50, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2026-12-25 09:46:37 | INFO     | pipeline | Dataset 'orders' profiled & normalized: rows=600, cols=10, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2026-12-25 09:46:37 | INFO     | pipeline | Dataset 'order_items' profiled & normalized: rows=1533, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2026-12-25 09:46:37 | INFO     | pipeline | Dataset 'payments' profiled & normalized: rows=536, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2026-12-25 09:46:37 | INFO     | pipeline | Saved profiling report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_normalize_does_not_modify0/profile.json
+2026-12-25 09:46:37 | ERROR    | pipeline | API authentication failed for http://mock.local/orders (HTTP 401): Invalid API key
+2026-12-25 09:46:37 | ERROR    | pipeline | API client error for http://mock.local/orders (HTTP 400, params={'page': 1, 'page_size': 100, 'updated_after': 'not-a-date'}): updated_after must be ISO 8601
+2026-12-25 09:46:37 | WARNING  | pipeline | Transient network error for http://mock.local/orders (attempt 1/3): read timed out; retrying in 0.25s
+2026-12-25 09:46:37 | WARNING  | pipeline | Retryable API HTTP error for http://mock.local/orders (HTTP 503, attempt 2/3): Service unavailable; retrying in 0.50s
+2026-12-25 09:46:37 | INFO     | pipeline | Fetched 'orders' (/orders): 1 records across 1 page(s) (updated_after=None)
+2026-12-25 09:46:37 | WARNING  | pipeline | Retryable API HTTP error for http://mock.local/orders (HTTP 502, attempt 1/3): Bad gateway; retrying in 0.50s
+2026-12-25 09:46:37 | WARNING  | pipeline | Retryable API HTTP error for http://mock.local/orders (HTTP 502, attempt 2/3): Bad gateway; retrying in 1.00s
+2026-12-25 09:46:37 | ERROR    | pipeline | API request failed after 3/3 attempts for http://mock.local/orders (HTTP 502): Bad gateway
+2026-12-25 09:46:37 | INFO     | pipeline | Saved RAW API artifact for 'order_items': /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_pagination_fetches_until_0/test_run_001/order_items.json (2 pages, 3 records)
+2026-12-25 09:46:37 | INFO     | pipeline | Fetched 'order_items' (/order-items): 3 records across 2 page(s) (updated_after=None)
+2026-12-25 09:46:37 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_checkpoint_watermark_is_m0/pipeline_state.json (run_id=run_1, status=success)
+2026-12-25 09:46:37 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_checkpoint_watermark_is_m0/pipeline_state.json (run_id=run_2_failed, status=failed)
+2026-12-25 09:46:37 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_checkpoint_watermark_is_m0/pipeline_state.json (run_id=run_3_older, status=success)
+2026-12-25 09:46:37 | INFO     | pipeline | API health check succeeded: {'status': 'ok'}
+2026-12-25 09:46:37 | ERROR    | pipeline | API authentication failed for http://localhost:8000/orders (HTTP 401): Invalid API key
+2026-12-25 09:46:37 | INFO     | pipeline | Fetched 'customers' (/customers): 100 records across 1 page(s) (updated_after=None)
+2026-12-25 09:46:37 | INFO     | pipeline | Fetched 'products' (/products): 50 records across 1 page(s) (updated_after=None)
+2026-12-25 09:46:37 | INFO     | pipeline | Fetched 'orders' (/orders): 600 records across 6 page(s) (updated_after=None)
+2026-12-25 09:46:37 | INFO     | pipeline | Fetched 'order_items' (/order-items): 1533 records across 16 page(s) (updated_after=None)
+2026-12-25 09:46:37 | INFO     | pipeline | Fetched 'payments' (/payments): 536 records across 6 page(s) (updated_after=None)
+2026-12-25 09:46:37 | INFO     | pipeline | Fetched 'orders' (/orders): 25 records across 3 page(s) (updated_after=2026-07-02T00:00:00+07:00)
+2026-12-25 09:46:37 | INFO     | pipeline | Upserted core.orders: input=600, deduped=600, inserted=0, updated=600
+2026-12-25 09:46:37 | INFO     | pipeline | Upserted core.orders: input=600, deduped=600, inserted=0, updated=600
+2026-12-25 09:46:37 | WARNING  | pipeline | Collapsed 1 duplicate PK row(s) in incoming batch for core.customers before upsert
+2026-12-25 09:46:37 | INFO     | pipeline | Upserted core.customers: input=2, deduped=1, inserted=1, updated=0
+2026-12-25 09:46:37 | WARNING  | pipeline | Collapsed 1 duplicate PK row(s) in incoming batch for core.customers before upsert
+2026-12-25 09:46:37 | INFO     | pipeline | Upserted core.customers: input=2, deduped=1, inserted=0, updated=1
