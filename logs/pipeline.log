@@ -160,3 +160,66 @@ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes:
 2026-12-25 09:46:37 | INFO     | pipeline | Upserted core.customers: input=2, deduped=1, inserted=1, updated=0
 2026-12-25 09:46:37 | WARNING  | pipeline | Collapsed 1 duplicate PK row(s) in incoming batch for core.customers before upsert
 2026-12-25 09:46:37 | INFO     | pipeline | Upserted core.customers: input=2, deduped=1, inserted=0, updated=1
+2026-12-28 08:49:18 | INFO     | pipeline | Read customers_daily.csv: 40 rows, 10 columns
+2026-12-28 08:49:18 | INFO     | pipeline | Read products_daily.csv: 30 rows, 9 columns
+2026-12-28 08:49:18 | INFO     | pipeline | Read orders_daily.csv: 100 rows, 10 columns
+2026-12-28 08:49:18 | INFO     | pipeline | Read order_items_daily.csv: 220 rows, 9 columns
+2026-12-28 08:49:18 | INFO     | pipeline | Read payments_daily.json: 90 rows, 9 columns
+2026-12-28 08:49:35 | INFO     | pipeline | Read customers_daily.csv: 40 rows, 10 columns
+2026-12-28 08:49:35 | INFO     | pipeline | Read products_daily.csv: 30 rows, 9 columns
+2026-12-28 08:49:35 | INFO     | pipeline | Read orders_daily.csv: 100 rows, 10 columns
+2026-12-28 08:49:35 | INFO     | pipeline | Read order_items_daily.csv: 220 rows, 9 columns
+2026-12-28 08:49:35 | INFO     | pipeline | Read payments_daily.json: 90 rows, 9 columns
+2026-12-28 08:49:54 | INFO     | pipeline | Read customers_daily.csv: 40 rows, 10 columns
+2026-12-28 08:49:54 | INFO     | pipeline | Read products_daily.csv: 30 rows, 9 columns
+2026-12-28 08:49:54 | INFO     | pipeline | Read orders_daily.csv: 100 rows, 10 columns
+2026-12-28 08:49:54 | INFO     | pipeline | Read order_items_daily.csv: 220 rows, 9 columns
+2026-12-28 08:49:54 | INFO     | pipeline | Read payments_daily.json: 90 rows, 9 columns
+2026-12-28 08:50:11 | INFO     | pipeline | Read customers_daily.csv: 40 rows, 10 columns
+2026-12-28 08:50:11 | INFO     | pipeline | Read products_daily.csv: 30 rows, 9 columns
+2026-12-28 08:50:11 | INFO     | pipeline | Read orders_daily.csv: 100 rows, 10 columns
+2026-12-28 08:50:11 | INFO     | pipeline | Read order_items_daily.csv: 220 rows, 9 columns
+2026-12-28 08:50:11 | INFO     | pipeline | Read payments_daily.json: 90 rows, 9 columns
+2026-12-28 08:50:11 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2026-12-28 08:50:11 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2026-12-28 08:50:11 | INFO     | pipeline | Read orders_daily.csv: 600 rows, 10 columns
+2026-12-28 08:50:11 | INFO     | pipeline | Read order_items_daily.csv: 1533 rows, 9 columns
+2026-12-28 08:50:11 | INFO     | pipeline | Read payments_daily.json: 536 rows, 9 columns
+2026-12-28 08:51:34 | INFO     | pipeline | Read customers_daily.csv: 40 rows, 10 columns
+2026-12-28 08:51:34 | INFO     | pipeline | Read products_daily.csv: 30 rows, 9 columns
+2026-12-28 08:51:34 | INFO     | pipeline | Read orders_daily.csv: 100 rows, 10 columns
+2026-12-28 08:51:34 | INFO     | pipeline | Read order_items_daily.csv: 220 rows, 9 columns
+2026-12-28 08:51:34 | INFO     | pipeline | Read payments_daily.json: 90 rows, 9 columns
+2026-12-28 09:10:26 | INFO     | pipeline | Starting Session 7 DQ run_id=session07_day_2026-07-02 on input_dir=data/dirty/day_2026-07-02 (upsert=True)
+2026-12-28 09:10:26 | INFO     | pipeline | Read customers_daily.csv: 40 rows, 10 columns
+2026-12-28 09:10:26 | INFO     | pipeline | Read products_daily.csv: 30 rows, 9 columns
+2026-12-28 09:10:26 | INFO     | pipeline | Read orders_daily.csv: 100 rows, 10 columns
+2026-12-28 09:10:26 | INFO     | pipeline | Read order_items_daily.csv: 220 rows, 9 columns
+2026-12-28 09:10:26 | INFO     | pipeline | Read payments_daily.json: 90 rows, 9 columns
+2026-12-28 09:10:26 | INFO     | pipeline | Saved blind profiling report to /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/day_2026-07-02_profile.json
+2026-12-28 09:10:26 | INFO     | pipeline | Upserted core.customers: input=35, deduped=35, inserted=0, updated=35
+2026-12-28 09:10:26 | INFO     | pipeline | DQ 'customers': input=40, valid=35, rejected=5 (business=5, integrity=0) | errors={'DUPLICATE_PK': 2, 'INVALID_EMAIL': 1, 'INVALID_STATUS': 1, 'MISSING_FULL_NAME': 1}
+2026-12-28 09:10:26 | INFO     | pipeline | Upserted core.products: input=26, deduped=26, inserted=0, updated=26
+2026-12-28 09:10:26 | INFO     | pipeline | DQ 'products': input=30, valid=26, rejected=4 (business=3, integrity=1) | errors={'DUPLICATE_PK': 2, 'INVALID_CATEGORY_FK': 1, 'NEGATIVE_PRICE': 1}
+2026-12-28 09:10:26 | INFO     | pipeline | Upserted core.orders: input=95, deduped=95, inserted=0, updated=95
+2026-12-28 09:10:26 | INFO     | pipeline | DQ 'orders': input=100, valid=95, rejected=5 (business=4, integrity=1) | errors={'DUPLICATE_PK': 2, 'INVALID_CUSTOMER_FK': 1, 'INVALID_ORDER_DATE': 1, 'INVALID_STATUS': 1}
+2026-12-28 09:10:26 | INFO     | pipeline | Upserted core.order_items: input=216, deduped=216, inserted=0, updated=216
+2026-12-28 09:10:26 | INFO     | pipeline | DQ 'order_items': input=220, valid=216, rejected=4 (business=2, integrity=2) | errors={'INVALID_ORDER_FK': 1, 'INVALID_PRODUCT_FK': 1, 'INVALID_QUANTITY': 1, 'NEGATIVE_DISCOUNT': 1}
+2026-12-28 09:10:26 | INFO     | pipeline | Upserted core.payments: input=86, deduped=86, inserted=0, updated=86
+2026-12-28 09:10:26 | INFO     | pipeline | DQ 'payments': input=90, valid=86, rejected=4 (business=2, integrity=2) | errors={'INVALID_ORDER_FK': 1, 'INVALID_PAYMENT_STATUS': 1, 'NEGATIVE_AMOUNT': 1, 'PAYMENT_BEFORE_ORDER': 1}
+2026-12-28 09:10:26 | INFO     | pipeline | Saved DQ report to /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/dq_report_session07_day_2026-07-02.csv (run_id=session07_day_2026-07-02, total_input=480, total_valid=458, total_rejected=22)
+2026-12-28 09:10:26 | INFO     | pipeline | Completed Session 7 DQ run_id=session07_day_2026-07-02 | report=/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/dq_report_session07_day_2026-07-02.csv | reject_dir=/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject/session07_day_2026-07-02 | raw_unchanged=True
+2026-12-28 09:11:41 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-1/test_build_report_writes_csv_a0/dq_report_test_run.csv (run_id=test_run, total_input=70, total_valid=61, total_rejected=9)
+2026-12-28 09:11:42 | INFO     | pipeline | Starting Session 7 DQ run_id=pytest_run on input_dir=data/dirty/day_2026-07-02 (upsert=False)
+2026-12-28 09:11:42 | INFO     | pipeline | Read customers_daily.csv: 40 rows, 10 columns
+2026-12-28 09:11:42 | INFO     | pipeline | Read products_daily.csv: 30 rows, 9 columns
+2026-12-28 09:11:42 | INFO     | pipeline | Read orders_daily.csv: 100 rows, 10 columns
+2026-12-28 09:11:42 | INFO     | pipeline | Read order_items_daily.csv: 220 rows, 9 columns
+2026-12-28 09:11:42 | INFO     | pipeline | Read payments_daily.json: 90 rows, 9 columns
+2026-12-28 09:11:42 | INFO     | pipeline | DQ 'customers': input=40, valid=35, rejected=5 (business=5, integrity=0) | errors={'DUPLICATE_PK': 2, 'INVALID_EMAIL': 1, 'INVALID_STATUS': 1, 'MISSING_FULL_NAME': 1}
+2026-12-28 09:11:42 | INFO     | pipeline | DQ 'products': input=30, valid=26, rejected=4 (business=3, integrity=1) | errors={'DUPLICATE_PK': 2, 'INVALID_CATEGORY_FK': 1, 'NEGATIVE_PRICE': 1}
+2026-12-28 09:11:42 | INFO     | pipeline | DQ 'orders': input=100, valid=95, rejected=5 (business=4, integrity=1) | errors={'DUPLICATE_PK': 2, 'INVALID_CUSTOMER_FK': 1, 'INVALID_ORDER_DATE': 1, 'INVALID_STATUS': 1}
+2026-12-28 09:11:42 | INFO     | pipeline | DQ 'order_items': input=220, valid=216, rejected=4 (business=2, integrity=2) | errors={'INVALID_ORDER_FK': 1, 'INVALID_PRODUCT_FK': 1, 'INVALID_QUANTITY': 1, 'NEGATIVE_DISCOUNT': 1}
+2026-12-28 09:11:42 | INFO     | pipeline | DQ 'payments': input=90, valid=86, rejected=4 (business=2, integrity=2) | errors={'INVALID_ORDER_FK': 1, 'INVALID_PAYMENT_STATUS': 1, 'NEGATIVE_AMOUNT': 1, 'PAYMENT_BEFORE_ORDER': 1}
+2026-12-28 09:11:42 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-1/test_dirty_batch_end_to_end_of0/reports/dq_report_pytest_run.csv (run_id=pytest_run, total_input=480, total_valid=458, total_rejected=22)
+2026-12-28 09:11:42 | INFO     | pipeline | Completed Session 7 DQ run_id=pytest_run | report=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-1/test_dirty_batch_end_to_end_of0/reports/dq_report_pytest_run.csv | reject_dir=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-1/test_dirty_batch_end_to_end_of0/reject/pytest_run | raw_unchanged=True
