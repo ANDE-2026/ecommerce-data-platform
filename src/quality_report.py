@@ -55,6 +55,8 @@ def _normalize_stats_rows(
     if not entries:
         raise ValueError("stats must contain at least one dataset entry")
 
+    include_source = any("source" in entry and entry.get("source") is not None for entry in entries)
+
     rows: list[dict[str, Any]] = []
     for entry in entries:
         dataset = str(entry.get("dataset", "")).strip()
@@ -72,10 +74,14 @@ def _normalize_stats_rows(
             )
 
         reject_rate = round(rejected_rows / input_rows, 6) if input_rows > 0 else 0.0
-        rows.append(
+        row_dict: dict[str, Any] = {
+            "run_id": effective_run_id,
+            "dataset": dataset,
+        }
+        if include_source:
+            row_dict["source"] = str(entry.get("source", ""))
+        row_dict.update(
             {
-                "run_id": effective_run_id,
-                "dataset": dataset,
                 "input_rows": input_rows,
                 "valid_rows": valid_rows,
                 "rejected_rows": rejected_rows,
@@ -84,6 +90,7 @@ def _normalize_stats_rows(
                 "error_breakdown": _format_error_breakdown(entry.get("error_breakdown")),
             }
         )
+        rows.append(row_dict)
     return rows
 
 
@@ -91,6 +98,9 @@ def build_report(
     stats: Sequence[Mapping[str, Any]] | Mapping[str, Mapping[str, Any]],
     run_id: str | None = None,
     out_dir: Path | str = "reports",
+    *,
+    filename: str | None = None,
+    write_latest_alias: bool = False,
 ) -> Path:
     """Save a dataset-level Data Quality CSV report and enforce `Input = Valid + Rejected`."""
     effective_run_id = run_id or datetime.now(DEFAULT_TIMEZONE).strftime("dq_%Y%m%d_%H%M%S")
@@ -99,9 +109,15 @@ def build_report(
     report_df = pd.DataFrame(rows)
     out_path_dir = Path(out_dir)
     out_path_dir.mkdir(parents=True, exist_ok=True)
-    filename = f"dq_report_{run_id}.csv" if run_id else "dq_report.csv"
-    report_path = out_path_dir / filename
+    target_name = filename if filename else (f"dq_report_{run_id}.csv" if run_id else "dq_report.csv")
+    report_path = out_path_dir / target_name
     report_df.to_csv(report_path, index=False)
+
+    if write_latest_alias:
+        alias_path = out_path_dir / "data_quality_report.csv"
+        if alias_path != report_path:
+            report_df.to_csv(alias_path, index=False)
+        logger.info("Updated latest DQ report alias at %s", alias_path)
 
     total_in = int(report_df["input_rows"].sum())
     total_valid = int(report_df["valid_rows"].sum())

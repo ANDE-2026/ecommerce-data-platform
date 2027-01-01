@@ -77,6 +77,7 @@ def save_pipeline_state(
     dataset_results: dict[str, dict[str, Any]],
     status: str = "success",
     metadata_dir: Path | str | None = None,
+    pipeline_name: str = "ecommerce_api_ingestion",
 ) -> Path:
     """Atomically persist updated_at watermarks to metadata/pipeline_state.json.
 
@@ -98,7 +99,11 @@ def save_pipeline_state(
             if status == "success"
             else prev_watermark
         )
-        datasets[dataset] = {
+        raw_artifact = info.get("raw_artifact")
+        if raw_artifact is None:
+            raw_artifact = prev_entry.get("raw_artifact")
+
+        entry: dict[str, Any] = {
             "resource": info.get("endpoint", f"/{dataset}"),
             "pk": info.get("pk"),
             "watermark_updated_at": effective_watermark,
@@ -108,12 +113,19 @@ def save_pipeline_state(
             "records_fetched": info.get("records_fetched", 0),
             "inserted": info.get("inserted", 0),
             "updated": info.get("updated", 0),
-            "raw_artifact": info.get("raw_artifact"),
+            "raw_artifact": raw_artifact,
         }
+        if "source" in info and info["source"] is not None:
+            entry["source"] = info["source"]
+        if "valid_rows" in info and info["valid_rows"] is not None:
+            entry["valid_rows"] = info["valid_rows"]
+        if "rejected_rows" in info and info["rejected_rows"] is not None:
+            entry["rejected_rows"] = info["rejected_rows"]
+        datasets[dataset] = entry
 
     new_state = {
         "schema_version": 1,
-        "pipeline_name": "ecommerce_api_ingestion",
+        "pipeline_name": pipeline_name,
         "watermark_field": "updated_at",
         "last_run_id": run_id,
         "last_run_status": status,

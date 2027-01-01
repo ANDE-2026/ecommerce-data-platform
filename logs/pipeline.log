@@ -223,3 +223,451 @@ json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes:
 2026-12-28 09:11:42 | INFO     | pipeline | DQ 'payments': input=90, valid=86, rejected=4 (business=2, integrity=2) | errors={'INVALID_ORDER_FK': 1, 'INVALID_PAYMENT_STATUS': 1, 'NEGATIVE_AMOUNT': 1, 'PAYMENT_BEFORE_ORDER': 1}
 2026-12-28 09:11:42 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-1/test_dirty_batch_end_to_end_of0/reports/dq_report_pytest_run.csv (run_id=pytest_run, total_input=480, total_valid=458, total_rejected=22)
 2026-12-28 09:11:42 | INFO     | pipeline | Completed Session 7 DQ run_id=pytest_run | report=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-1/test_dirty_batch_end_to_end_of0/reports/dq_report_pytest_run.csv | reject_dir=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-1/test_dirty_batch_end_to_end_of0/reject/pytest_run | raw_unchanged=True
+2027-01-01 18:47:40 | ERROR    | pipeline | API authentication failed for http://localhost:8000/health (HTTP 403): Port 8000 not allowed for HTTP
+2027-01-01 18:47:40 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:47:40 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:47:40 | INFO     | pipeline | Read orders_daily.csv: 600 rows, 10 columns
+2027-01-01 18:47:40 | INFO     | pipeline | Read order_items_daily.csv: 1533 rows, 9 columns
+2027-01-01 18:47:40 | INFO     | pipeline | Read payments_daily.json: 536 rows, 9 columns
+2027-01-01 18:47:40 | ERROR    | pipeline | Dataset file not found: /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_read_dataset_errors0/missing.csv
+2027-01-01 18:47:40 | ERROR    | pipeline | Failed to parse dataset file: /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_read_dataset_errors0/broken.json
+Traceback (most recent call last):
+  File "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/src/extract_files.py", line 33, in read_dataset
+    payload = json.load(fh)
+              ^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+2027-01-01 18:47:40 | INFO     | pipeline | Starting Session 5 ingestion & profiling for data/incremental/day_2026-07-01
+2027-01-01 18:47:40 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://localhost:8000", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:47:40 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:47:40 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:47:40 | INFO     | pipeline | Read orders_daily.csv: 600 rows, 10 columns
+2027-01-01 18:47:40 | INFO     | pipeline | Read order_items_daily.csv: 1533 rows, 9 columns
+2027-01-01 18:47:40 | INFO     | pipeline | Read payments_daily.json: 536 rows, 9 columns
+2027-01-01 18:47:40 | INFO     | pipeline | Dataset 'customers' profiled & normalized: rows=100, cols=10, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2027-01-01 18:47:40 | INFO     | pipeline | Dataset 'products' profiled & normalized: rows=50, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2027-01-01 18:47:40 | INFO     | pipeline | Dataset 'orders' profiled & normalized: rows=600, cols=10, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2027-01-01 18:47:40 | INFO     | pipeline | Dataset 'order_items' profiled & normalized: rows=1533, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2027-01-01 18:47:40 | INFO     | pipeline | Dataset 'payments' profiled & normalized: rows=536, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2027-01-01 18:47:40 | INFO     | pipeline | Saved profiling report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_normalize_does_not_modify0/profile.json
+2027-01-01 18:47:40 | ERROR    | pipeline | API authentication failed for http://mock.local/orders (HTTP 401): Invalid API key
+2027-01-01 18:47:40 | ERROR    | pipeline | API client error for http://mock.local/orders (HTTP 400, params={'page': 1, 'page_size': 100, 'updated_after': 'not-a-date'}): updated_after must be ISO 8601
+2027-01-01 18:47:40 | WARNING  | pipeline | Transient network error for http://mock.local/orders (attempt 1/3): read timed out; retrying in 0.25s
+2027-01-01 18:47:40 | WARNING  | pipeline | Retryable API HTTP error for http://mock.local/orders (HTTP 503, attempt 2/3): Service unavailable; retrying in 0.50s
+2027-01-01 18:47:40 | INFO     | pipeline | Fetched 'orders' (/orders): 1 records across 1 page(s) (updated_after=None)
+2027-01-01 18:47:40 | WARNING  | pipeline | Retryable API HTTP error for http://mock.local/orders (HTTP 502, attempt 1/3): Bad gateway; retrying in 0.50s
+2027-01-01 18:47:40 | WARNING  | pipeline | Retryable API HTTP error for http://mock.local/orders (HTTP 502, attempt 2/3): Bad gateway; retrying in 1.00s
+2027-01-01 18:47:40 | ERROR    | pipeline | API request failed after 3/3 attempts for http://mock.local/orders (HTTP 502): Bad gateway
+2027-01-01 18:47:40 | INFO     | pipeline | Saved RAW API artifact for 'order_items': /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_pagination_fetches_until_0/test_run_001/order_items.json (2 pages, 3 records)
+2027-01-01 18:47:40 | INFO     | pipeline | Fetched 'order_items' (/order-items): 3 records across 2 page(s) (updated_after=None)
+2027-01-01 18:47:40 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_checkpoint_watermark_is_m0/pipeline_state.json (run_id=run_1, status=success)
+2027-01-01 18:47:40 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_checkpoint_watermark_is_m0/pipeline_state.json (run_id=run_2_failed, status=failed)
+2027-01-01 18:47:40 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_checkpoint_watermark_is_m0/pipeline_state.json (run_id=run_3_older, status=success)
+2027-01-01 18:47:40 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_build_report_writes_csv_a0/dq_report_test_run.csv (run_id=test_run, total_input=70, total_valid=61, total_rejected=9)
+2027-01-01 18:47:41 | INFO     | pipeline | Starting Session 7 DQ run_id=pytest_run on input_dir=data/dirty/day_2026-07-02 (upsert=False)
+2027-01-01 18:47:41 | INFO     | pipeline | Read customers_daily.csv: 40 rows, 10 columns
+2027-01-01 18:47:41 | INFO     | pipeline | Read products_daily.csv: 30 rows, 9 columns
+2027-01-01 18:47:41 | INFO     | pipeline | Read orders_daily.csv: 100 rows, 10 columns
+2027-01-01 18:47:41 | INFO     | pipeline | Read order_items_daily.csv: 220 rows, 9 columns
+2027-01-01 18:47:41 | INFO     | pipeline | Read payments_daily.json: 90 rows, 9 columns
+2027-01-01 18:47:41 | INFO     | pipeline | DQ 'customers': input=40, valid=35, rejected=5 (business=5, integrity=0) | errors={'DUPLICATE_PK': 2, 'INVALID_EMAIL': 1, 'INVALID_STATUS': 1, 'MISSING_FULL_NAME': 1}
+2027-01-01 18:47:41 | INFO     | pipeline | DQ 'products': input=30, valid=26, rejected=4 (business=3, integrity=1) | errors={'DUPLICATE_PK': 2, 'INVALID_CATEGORY_FK': 1, 'NEGATIVE_PRICE': 1}
+2027-01-01 18:47:41 | INFO     | pipeline | DQ 'orders': input=100, valid=95, rejected=5 (business=4, integrity=1) | errors={'DUPLICATE_PK': 2, 'INVALID_CUSTOMER_FK': 1, 'INVALID_ORDER_DATE': 1, 'INVALID_STATUS': 1}
+2027-01-01 18:47:41 | INFO     | pipeline | DQ 'order_items': input=220, valid=216, rejected=4 (business=2, integrity=2) | errors={'INVALID_ORDER_FK': 1, 'INVALID_PRODUCT_FK': 1, 'INVALID_QUANTITY': 1, 'NEGATIVE_DISCOUNT': 1}
+2027-01-01 18:47:41 | INFO     | pipeline | DQ 'payments': input=90, valid=86, rejected=4 (business=2, integrity=2) | errors={'INVALID_ORDER_FK': 1, 'INVALID_PAYMENT_STATUS': 1, 'NEGATIVE_AMOUNT': 1, 'PAYMENT_BEFORE_ORDER': 1}
+2027-01-01 18:47:41 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_dirty_batch_end_to_end_of0/reports/dq_report_pytest_run.csv (run_id=pytest_run, total_input=480, total_valid=458, total_rejected=22)
+2027-01-01 18:47:41 | INFO     | pipeline | Completed Session 7 DQ run_id=pytest_run | report=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_dirty_batch_end_to_end_of0/reports/dq_report_pytest_run.csv | reject_dir=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-0/test_dirty_batch_end_to_end_of0/reject/pytest_run | raw_unchanged=True
+2027-01-01 18:52:00 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-1/test_pipeline_empty_incrementa0/metadata/pipeline_state.json (run_id=prev_run, status=success)
+2027-01-01 18:52:01 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-1/test_pipeline_does_not_advance0/metadata/pipeline_state.json (run_id=good_run, status=success)
+2027-01-01 18:52:02 | INFO     | pipeline | Starting Session 8 daily pipeline run_id=unit_dirty | source=file | input_dir=data/dirty/day_2026-07-02 | refresh=False | use_watermark=True | upsert=False
+2027-01-01 18:52:02 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://localhost:8000", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:52:02 | INFO     | pipeline | Read customers_daily.csv: 40 rows, 10 columns
+2027-01-01 18:52:02 | INFO     | pipeline | Pipeline 'customers' [file]: input=40, valid=35, rejected=5, inserted=0, updated=0, errors={'DUPLICATE_PK': 2, 'INVALID_EMAIL': 1, 'INVALID_STATUS': 1, 'MISSING_FULL_NAME': 1}
+2027-01-01 18:52:02 | INFO     | pipeline | Read products_daily.csv: 30 rows, 9 columns
+2027-01-01 18:52:02 | INFO     | pipeline | Pipeline 'products' [file]: input=30, valid=26, rejected=4, inserted=0, updated=0, errors={'DUPLICATE_PK': 2, 'INVALID_CATEGORY_FK': 1, 'NEGATIVE_PRICE': 1}
+2027-01-01 18:52:02 | INFO     | pipeline | Read orders_daily.csv: 100 rows, 10 columns
+2027-01-01 18:52:02 | INFO     | pipeline | Pipeline 'orders' [file]: input=100, valid=95, rejected=5, inserted=0, updated=0, errors={'DUPLICATE_PK': 2, 'INVALID_CUSTOMER_FK': 1, 'INVALID_ORDER_DATE': 1, 'INVALID_STATUS': 1}
+2027-01-01 18:52:02 | INFO     | pipeline | Read order_items_daily.csv: 220 rows, 9 columns
+2027-01-01 18:52:02 | INFO     | pipeline | Pipeline 'order_items' [file]: input=220, valid=216, rejected=4, inserted=0, updated=0, errors={'INVALID_ORDER_FK': 1, 'INVALID_PRODUCT_FK': 1, 'INVALID_QUANTITY': 1, 'NEGATIVE_DISCOUNT': 1}
+2027-01-01 18:52:02 | INFO     | pipeline | Read payments_daily.json: 90 rows, 9 columns
+2027-01-01 18:52:02 | INFO     | pipeline | Pipeline 'payments' [file]: input=90, valid=86, rejected=4, inserted=0, updated=0, errors={'INVALID_ORDER_FK': 1, 'INVALID_PAYMENT_STATUS': 1, 'NEGATIVE_AMOUNT': 1, 'PAYMENT_BEFORE_ORDER': 1}
+2027-01-01 18:52:02 | INFO     | pipeline | Updated latest DQ report alias at /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-1/test_pipeline_dirty_batch_quar0/reports/data_quality_report.csv
+2027-01-01 18:52:02 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-1/test_pipeline_dirty_batch_quar0/reports/dq_report_unit_dirty.csv (run_id=unit_dirty, total_input=480, total_valid=458, total_rejected=22)
+2027-01-01 18:52:02 | INFO     | pipeline | Completed Session 8 daily pipeline run_id=unit_dirty | report=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-1/test_pipeline_dirty_batch_quar0/reports/dq_report_unit_dirty.csv | checkpoint=None | mart_refreshed=False
+2027-01-01 18:52:05 | ERROR    | pipeline | API authentication failed for http://localhost:8000/health (HTTP 403): Port 8000 not allowed for HTTP
+2027-01-01 18:52:05 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:52:05 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:52:05 | INFO     | pipeline | Read orders_daily.csv: 600 rows, 10 columns
+2027-01-01 18:52:05 | INFO     | pipeline | Read order_items_daily.csv: 1533 rows, 9 columns
+2027-01-01 18:52:05 | INFO     | pipeline | Read payments_daily.json: 536 rows, 9 columns
+2027-01-01 18:52:05 | ERROR    | pipeline | Dataset file not found: /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-2/test_read_dataset_errors0/missing.csv
+2027-01-01 18:52:05 | ERROR    | pipeline | Failed to parse dataset file: /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-2/test_read_dataset_errors0/broken.json
+Traceback (most recent call last):
+  File "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/src/extract_files.py", line 33, in read_dataset
+    payload = json.load(fh)
+              ^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+2027-01-01 18:52:05 | INFO     | pipeline | Starting Session 5 ingestion & profiling for data/incremental/day_2026-07-01
+2027-01-01 18:52:05 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://localhost:8000", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:52:05 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:52:05 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:52:05 | INFO     | pipeline | Read orders_daily.csv: 600 rows, 10 columns
+2027-01-01 18:52:05 | INFO     | pipeline | Read order_items_daily.csv: 1533 rows, 9 columns
+2027-01-01 18:52:05 | INFO     | pipeline | Read payments_daily.json: 536 rows, 9 columns
+2027-01-01 18:52:05 | INFO     | pipeline | Dataset 'customers' profiled & normalized: rows=100, cols=10, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2027-01-01 18:52:05 | INFO     | pipeline | Dataset 'products' profiled & normalized: rows=50, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2027-01-01 18:52:05 | INFO     | pipeline | Dataset 'orders' profiled & normalized: rows=600, cols=10, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2027-01-01 18:52:05 | INFO     | pipeline | Dataset 'order_items' profiled & normalized: rows=1533, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2027-01-01 18:52:05 | INFO     | pipeline | Dataset 'payments' profiled & normalized: rows=536, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2027-01-01 18:52:05 | INFO     | pipeline | Saved profiling report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-2/test_normalize_does_not_modify0/profile.json
+2027-01-01 18:52:05 | ERROR    | pipeline | API authentication failed for http://mock.local/orders (HTTP 401): Invalid API key
+2027-01-01 18:52:05 | ERROR    | pipeline | API client error for http://mock.local/orders (HTTP 400, params={'page': 1, 'page_size': 100, 'updated_after': 'not-a-date'}): updated_after must be ISO 8601
+2027-01-01 18:52:05 | WARNING  | pipeline | Transient network error for http://mock.local/orders (attempt 1/3): read timed out; retrying in 0.25s
+2027-01-01 18:52:05 | WARNING  | pipeline | Retryable API HTTP error for http://mock.local/orders (HTTP 503, attempt 2/3): Service unavailable; retrying in 0.50s
+2027-01-01 18:52:05 | INFO     | pipeline | Fetched 'orders' (/orders): 1 records across 1 page(s) (updated_after=None)
+2027-01-01 18:52:05 | WARNING  | pipeline | Retryable API HTTP error for http://mock.local/orders (HTTP 502, attempt 1/3): Bad gateway; retrying in 0.50s
+2027-01-01 18:52:05 | WARNING  | pipeline | Retryable API HTTP error for http://mock.local/orders (HTTP 502, attempt 2/3): Bad gateway; retrying in 1.00s
+2027-01-01 18:52:05 | ERROR    | pipeline | API request failed after 3/3 attempts for http://mock.local/orders (HTTP 502): Bad gateway
+2027-01-01 18:52:05 | INFO     | pipeline | Saved RAW API artifact for 'order_items': /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-2/test_pagination_fetches_until_0/test_run_001/order_items.json (2 pages, 3 records)
+2027-01-01 18:52:05 | INFO     | pipeline | Fetched 'order_items' (/order-items): 3 records across 2 page(s) (updated_after=None)
+2027-01-01 18:52:05 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-2/test_checkpoint_watermark_is_m0/pipeline_state.json (run_id=run_1, status=success)
+2027-01-01 18:52:05 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-2/test_checkpoint_watermark_is_m0/pipeline_state.json (run_id=run_2_failed, status=failed)
+2027-01-01 18:52:05 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-2/test_checkpoint_watermark_is_m0/pipeline_state.json (run_id=run_3_older, status=success)
+2027-01-01 18:52:05 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-2/test_build_report_writes_csv_a0/dq_report_test_run.csv (run_id=test_run, total_input=70, total_valid=61, total_rejected=9)
+2027-01-01 18:52:05 | INFO     | pipeline | Starting Session 7 DQ run_id=pytest_run on input_dir=data/dirty/day_2026-07-02 (upsert=False)
+2027-01-01 18:52:05 | INFO     | pipeline | Read customers_daily.csv: 40 rows, 10 columns
+2027-01-01 18:52:05 | INFO     | pipeline | Read products_daily.csv: 30 rows, 9 columns
+2027-01-01 18:52:05 | INFO     | pipeline | Read orders_daily.csv: 100 rows, 10 columns
+2027-01-01 18:52:05 | INFO     | pipeline | Read order_items_daily.csv: 220 rows, 9 columns
+2027-01-01 18:52:05 | INFO     | pipeline | Read payments_daily.json: 90 rows, 9 columns
+2027-01-01 18:52:05 | INFO     | pipeline | DQ 'customers': input=40, valid=35, rejected=5 (business=5, integrity=0) | errors={'DUPLICATE_PK': 2, 'INVALID_EMAIL': 1, 'INVALID_STATUS': 1, 'MISSING_FULL_NAME': 1}
+2027-01-01 18:52:05 | INFO     | pipeline | DQ 'products': input=30, valid=26, rejected=4 (business=3, integrity=1) | errors={'DUPLICATE_PK': 2, 'INVALID_CATEGORY_FK': 1, 'NEGATIVE_PRICE': 1}
+2027-01-01 18:52:06 | INFO     | pipeline | DQ 'orders': input=100, valid=95, rejected=5 (business=4, integrity=1) | errors={'DUPLICATE_PK': 2, 'INVALID_CUSTOMER_FK': 1, 'INVALID_ORDER_DATE': 1, 'INVALID_STATUS': 1}
+2027-01-01 18:52:06 | INFO     | pipeline | DQ 'order_items': input=220, valid=216, rejected=4 (business=2, integrity=2) | errors={'INVALID_ORDER_FK': 1, 'INVALID_PRODUCT_FK': 1, 'INVALID_QUANTITY': 1, 'NEGATIVE_DISCOUNT': 1}
+2027-01-01 18:52:06 | INFO     | pipeline | DQ 'payments': input=90, valid=86, rejected=4 (business=2, integrity=2) | errors={'INVALID_ORDER_FK': 1, 'INVALID_PAYMENT_STATUS': 1, 'NEGATIVE_AMOUNT': 1, 'PAYMENT_BEFORE_ORDER': 1}
+2027-01-01 18:52:06 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-2/test_dirty_batch_end_to_end_of0/reports/dq_report_pytest_run.csv (run_id=pytest_run, total_input=480, total_valid=458, total_rejected=22)
+2027-01-01 18:52:06 | INFO     | pipeline | Completed Session 7 DQ run_id=pytest_run | report=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-2/test_dirty_batch_end_to_end_of0/reports/dq_report_pytest_run.csv | reject_dir=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-2/test_dirty_batch_end_to_end_of0/reject/pytest_run | raw_unchanged=True
+2027-01-01 18:52:34 | INFO     | pipeline | Starting Session 8 daily pipeline run_id=unit_both_run | source=both | input_dir=data/incremental/day_2026-07-01 | refresh=False | use_watermark=True | upsert=False
+2027-01-01 18:52:34 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://mock.local", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:52:34 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:52:34 | INFO     | pipeline | Pipeline 'customers' [file]: input=100, valid=100, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:52:34 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:52:34 | INFO     | pipeline | Pipeline 'products' [file]: input=50, valid=50, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:52:34 | INFO     | pipeline | Pipeline 'orders' [api]: input=1, valid=1, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:52:34 | INFO     | pipeline | Pipeline 'order_items' [api]: input=1, valid=1, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:52:34 | INFO     | pipeline | Pipeline 'payments' [api]: input=1, valid=1, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:52:34 | INFO     | pipeline | Updated latest DQ report alias at /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-3/test_pipeline_dependency_order0/reports/data_quality_report.csv
+2027-01-01 18:52:34 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-3/test_pipeline_dependency_order0/reports/dq_report_unit_both_run.csv (run_id=unit_both_run, total_input=153, total_valid=153, total_rejected=0)
+2027-01-01 18:52:34 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-3/test_pipeline_dependency_order0/metadata/pipeline_state.json (run_id=unit_both_run, status=success)
+2027-01-01 18:52:34 | INFO     | pipeline | Completed Session 8 daily pipeline run_id=unit_both_run | report=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-3/test_pipeline_dependency_order0/reports/dq_report_unit_both_run.csv | checkpoint=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-3/test_pipeline_dependency_order0/metadata/pipeline_state.json | mart_refreshed=False
+2027-01-01 18:52:35 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-3/test_pipeline_empty_incrementa0/metadata/pipeline_state.json (run_id=prev_run, status=success)
+2027-01-01 18:52:35 | INFO     | pipeline | Starting Session 8 daily pipeline run_id=empty_inc_run | source=both | input_dir=data/incremental/day_2026-07-01 | refresh=False | use_watermark=True | upsert=False
+2027-01-01 18:52:35 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://mock.local", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:52:35 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:52:35 | INFO     | pipeline | Pipeline 'customers' [file]: input=100, valid=100, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:52:35 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:52:35 | INFO     | pipeline | Pipeline 'products' [file]: input=50, valid=50, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:52:35 | INFO     | pipeline | Pipeline 'orders' [api]: input=0, valid=0, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:52:35 | INFO     | pipeline | Pipeline 'order_items' [api]: input=0, valid=0, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:52:35 | INFO     | pipeline | Pipeline 'payments' [api]: input=0, valid=0, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:52:35 | INFO     | pipeline | Updated latest DQ report alias at /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-3/test_pipeline_empty_incrementa0/reports/data_quality_report.csv
+2027-01-01 18:52:35 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-3/test_pipeline_empty_incrementa0/reports/dq_report_empty_inc_run.csv (run_id=empty_inc_run, total_input=150, total_valid=150, total_rejected=0)
+2027-01-01 18:52:35 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-3/test_pipeline_empty_incrementa0/metadata/pipeline_state.json (run_id=empty_inc_run, status=success)
+2027-01-01 18:52:35 | INFO     | pipeline | Completed Session 8 daily pipeline run_id=empty_inc_run | report=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-3/test_pipeline_empty_incrementa0/reports/dq_report_empty_inc_run.csv | checkpoint=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-3/test_pipeline_empty_incrementa0/metadata/pipeline_state.json | mart_refreshed=False
+2027-01-01 18:52:36 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-3/test_pipeline_does_not_advance0/metadata/pipeline_state.json (run_id=good_run, status=success)
+2027-01-01 18:52:36 | INFO     | pipeline | Starting Session 8 daily pipeline run_id=failed_run | source=both | input_dir=data/incremental/day_2026-07-01 | refresh=False | use_watermark=True | upsert=False
+2027-01-01 18:52:36 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://mock.local", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:52:36 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:52:36 | INFO     | pipeline | Pipeline 'customers' [file]: input=100, valid=100, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:52:36 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:52:36 | INFO     | pipeline | Pipeline 'products' [file]: input=50, valid=50, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:52:37 | INFO     | pipeline | Starting Session 8 daily pipeline run_id=unit_dirty | source=file | input_dir=data/dirty/day_2026-07-02 | refresh=False | use_watermark=True | upsert=False
+2027-01-01 18:52:37 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://localhost:8000", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:52:37 | INFO     | pipeline | Read customers_daily.csv: 40 rows, 10 columns
+2027-01-01 18:52:37 | INFO     | pipeline | Pipeline 'customers' [file]: input=40, valid=35, rejected=5, inserted=0, updated=0, errors={'DUPLICATE_PK': 2, 'INVALID_EMAIL': 1, 'INVALID_STATUS': 1, 'MISSING_FULL_NAME': 1}
+2027-01-01 18:52:37 | INFO     | pipeline | Read products_daily.csv: 30 rows, 9 columns
+2027-01-01 18:52:37 | INFO     | pipeline | Pipeline 'products' [file]: input=30, valid=26, rejected=4, inserted=0, updated=0, errors={'DUPLICATE_PK': 2, 'INVALID_CATEGORY_FK': 1, 'NEGATIVE_PRICE': 1}
+2027-01-01 18:52:37 | INFO     | pipeline | Read orders_daily.csv: 100 rows, 10 columns
+2027-01-01 18:52:37 | INFO     | pipeline | Pipeline 'orders' [file]: input=100, valid=95, rejected=5, inserted=0, updated=0, errors={'DUPLICATE_PK': 2, 'INVALID_CUSTOMER_FK': 1, 'INVALID_ORDER_DATE': 1, 'INVALID_STATUS': 1}
+2027-01-01 18:52:37 | INFO     | pipeline | Read order_items_daily.csv: 220 rows, 9 columns
+2027-01-01 18:52:37 | INFO     | pipeline | Pipeline 'order_items' [file]: input=220, valid=216, rejected=4, inserted=0, updated=0, errors={'INVALID_ORDER_FK': 1, 'INVALID_PRODUCT_FK': 1, 'INVALID_QUANTITY': 1, 'NEGATIVE_DISCOUNT': 1}
+2027-01-01 18:52:37 | INFO     | pipeline | Read payments_daily.json: 90 rows, 9 columns
+2027-01-01 18:52:37 | INFO     | pipeline | Pipeline 'payments' [file]: input=90, valid=86, rejected=4, inserted=0, updated=0, errors={'INVALID_ORDER_FK': 1, 'INVALID_PAYMENT_STATUS': 1, 'NEGATIVE_AMOUNT': 1, 'PAYMENT_BEFORE_ORDER': 1}
+2027-01-01 18:52:37 | INFO     | pipeline | Updated latest DQ report alias at /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-3/test_pipeline_dirty_batch_quar0/reports/data_quality_report.csv
+2027-01-01 18:52:37 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-3/test_pipeline_dirty_batch_quar0/reports/dq_report_unit_dirty.csv (run_id=unit_dirty, total_input=480, total_valid=458, total_rejected=22)
+2027-01-01 18:52:37 | INFO     | pipeline | Completed Session 8 daily pipeline run_id=unit_dirty | report=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-3/test_pipeline_dirty_batch_quar0/reports/dq_report_unit_dirty.csv | checkpoint=None | mart_refreshed=False
+2027-01-01 18:54:24 | INFO     | pipeline | Starting Session 8 daily pipeline run_id=session08_file_run1 | source=file | input_dir=data/incremental/day_2026-07-01 | refresh=False | use_watermark=True | upsert=True
+2027-01-01 18:54:24 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://localhost:8000", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:54:24 | INFO     | pipeline | Database ping succeeded: 1
+2027-01-01 18:54:24 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:54:24 | INFO     | pipeline | Upserted core.customers: input=100, deduped=100, inserted=0, updated=100
+2027-01-01 18:54:24 | INFO     | pipeline | Pipeline 'customers' [file]: input=100, valid=100, rejected=0, inserted=0, updated=100, errors={}
+2027-01-01 18:54:24 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:54:24 | INFO     | pipeline | Upserted core.products: input=50, deduped=50, inserted=0, updated=50
+2027-01-01 18:54:24 | INFO     | pipeline | Pipeline 'products' [file]: input=50, valid=50, rejected=0, inserted=0, updated=50, errors={}
+2027-01-01 18:54:24 | INFO     | pipeline | Read orders_daily.csv: 600 rows, 10 columns
+2027-01-01 18:54:24 | INFO     | pipeline | Upserted core.orders: input=600, deduped=600, inserted=0, updated=600
+2027-01-01 18:54:24 | INFO     | pipeline | Pipeline 'orders' [file]: input=600, valid=600, rejected=0, inserted=0, updated=600, errors={}
+2027-01-01 18:54:24 | INFO     | pipeline | Read order_items_daily.csv: 1533 rows, 9 columns
+2027-01-01 18:54:25 | INFO     | pipeline | Upserted core.order_items: input=1533, deduped=1533, inserted=0, updated=1533
+2027-01-01 18:54:25 | INFO     | pipeline | Pipeline 'order_items' [file]: input=1533, valid=1533, rejected=0, inserted=0, updated=1533, errors={}
+2027-01-01 18:54:25 | INFO     | pipeline | Read payments_daily.json: 536 rows, 9 columns
+2027-01-01 18:54:25 | INFO     | pipeline | Upserted core.payments: input=536, deduped=536, inserted=0, updated=536
+2027-01-01 18:54:25 | INFO     | pipeline | Pipeline 'payments' [file]: input=536, valid=536, rejected=0, inserted=0, updated=536, errors={}
+2027-01-01 18:54:25 | INFO     | pipeline | Updated latest DQ report alias at /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/data_quality_report.csv
+2027-01-01 18:54:25 | INFO     | pipeline | Saved DQ report to /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/dq_report_session08_file_run1.csv (run_id=session08_file_run1, total_input=2819, total_valid=2819, total_rejected=0)
+2027-01-01 18:54:25 | INFO     | pipeline | Saved checkpoint state to /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata/pipeline_state.json (run_id=session08_file_run1, status=success)
+2027-01-01 18:54:25 | INFO     | pipeline | Completed Session 8 daily pipeline run_id=session08_file_run1 | report=/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/dq_report_session08_file_run1.csv | checkpoint=/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata/pipeline_state.json | mart_refreshed=False
+2027-01-01 18:55:11 | INFO     | pipeline | Starting Session 8 daily pipeline run_id=session08_both_run1 | source=both | input_dir=data/incremental/day_2026-07-01 | refresh=True | use_watermark=False | upsert=True
+2027-01-01 18:55:11 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://localhost:8000", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:55:11 | INFO     | pipeline | API health check succeeded: {'status': 'ok'}
+2027-01-01 18:55:11 | INFO     | pipeline | Database ping succeeded: 1
+2027-01-01 18:55:12 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:55:12 | INFO     | pipeline | Upserted core.customers: input=100, deduped=100, inserted=0, updated=100
+2027-01-01 18:55:12 | INFO     | pipeline | Pipeline 'customers' [file]: input=100, valid=100, rejected=0, inserted=0, updated=100, errors={}
+2027-01-01 18:55:12 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:55:12 | INFO     | pipeline | Upserted core.products: input=50, deduped=50, inserted=0, updated=50
+2027-01-01 18:55:12 | INFO     | pipeline | Pipeline 'products' [file]: input=50, valid=50, rejected=0, inserted=0, updated=50, errors={}
+2027-01-01 18:55:12 | INFO     | pipeline | Saved RAW API artifact for 'orders': /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw/session08_both_run1/orders.json (6 pages, 600 records)
+2027-01-01 18:55:12 | INFO     | pipeline | Fetched 'orders' (/orders): 600 records across 6 page(s) (updated_after=None)
+2027-01-01 18:55:12 | INFO     | pipeline | Upserted core.orders: input=600, deduped=600, inserted=0, updated=600
+2027-01-01 18:55:12 | INFO     | pipeline | Pipeline 'orders' [api]: input=600, valid=600, rejected=0, inserted=0, updated=600, errors={}
+2027-01-01 18:55:12 | INFO     | pipeline | Saved RAW API artifact for 'order_items': /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw/session08_both_run1/order_items.json (16 pages, 1533 records)
+2027-01-01 18:55:12 | INFO     | pipeline | Fetched 'order_items' (/order-items): 1533 records across 16 page(s) (updated_after=None)
+2027-01-01 18:55:13 | INFO     | pipeline | Upserted core.order_items: input=1533, deduped=1533, inserted=0, updated=1533
+2027-01-01 18:55:13 | INFO     | pipeline | Pipeline 'order_items' [api]: input=1533, valid=1533, rejected=0, inserted=0, updated=1533, errors={}
+2027-01-01 18:55:13 | INFO     | pipeline | Saved RAW API artifact for 'payments': /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw/session08_both_run1/payments.json (6 pages, 536 records)
+2027-01-01 18:55:13 | INFO     | pipeline | Fetched 'payments' (/payments): 536 records across 6 page(s) (updated_after=None)
+2027-01-01 18:55:13 | INFO     | pipeline | Upserted core.payments: input=536, deduped=536, inserted=0, updated=536
+2027-01-01 18:55:13 | INFO     | pipeline | Pipeline 'payments' [api]: input=536, valid=536, rejected=0, inserted=0, updated=536, errors={}
+2027-01-01 18:55:13 | INFO     | pipeline | Updated latest DQ report alias at /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/data_quality_report.csv
+2027-01-01 18:55:13 | INFO     | pipeline | Saved DQ report to /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/dq_report_session08_both_run1.csv (run_id=session08_both_run1, total_input=2819, total_valid=2819, total_rejected=0)
+2027-01-01 18:55:13 | INFO     | pipeline | Saved checkpoint state to /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata/pipeline_state.json (run_id=session08_both_run1, status=success)
+2027-01-01 18:55:13 | INFO     | pipeline | Starting Data Mart refresh using /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/sql/student/04_data_mart.sql (22 statements) | counts_before={'dim_date': 365, 'dim_customer': 1000, 'dim_product': 500, 'dim_payment_method': 5, 'dim_order_status': 5, 'fact_sales': 12717} | kpis_before={'total_completed_orders': 3880, 'active_customers': 973, 'total_units_sold': 13029, 'gross_revenue': 51097720000.0, 'total_discount': 3019776000.0, 'total_net_revenue': 48077944000.0, 'total_cogs': 36113501000.0, 'total_gross_profit': 11964443000.0, 'gross_margin_pct': 24.89, 'aov': 12391222.68}
+2027-01-01 18:55:14 | INFO     | pipeline | Completed Data Mart refresh | counts_after={'dim_date': 365, 'dim_customer': 1050, 'dim_product': 520, 'dim_payment_method': 5, 'dim_order_status': 5, 'fact_sales': 14250} | kpis_after={'total_completed_orders': 4241, 'active_customers': 998, 'total_units_sold': 14180, 'gross_revenue': 55642590000.0, 'total_discount': 3197317000.0, 'total_net_revenue': 52445273000.0, 'total_cogs': 39337676000.0, 'total_gross_profit': 13107597000.0, 'gross_margin_pct': 24.99, 'aov': 12366251.59} | reconciliation_passed=True
+2027-01-01 18:55:14 | INFO     | pipeline | Completed Session 8 daily pipeline run_id=session08_both_run1 | report=/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/dq_report_session08_both_run1.csv | checkpoint=/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata/pipeline_state.json | mart_refreshed=True
+2027-01-01 18:55:14 | INFO     | pipeline | Starting Session 8 daily pipeline run_id=session08_both_run2 | source=both | input_dir=data/incremental/day_2026-07-01 | refresh=True | use_watermark=False | upsert=True
+2027-01-01 18:55:14 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://localhost:8000", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:55:14 | INFO     | pipeline | API health check succeeded: {'status': 'ok'}
+2027-01-01 18:55:14 | INFO     | pipeline | Database ping succeeded: 1
+2027-01-01 18:55:14 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:55:14 | INFO     | pipeline | Upserted core.customers: input=100, deduped=100, inserted=0, updated=100
+2027-01-01 18:55:14 | INFO     | pipeline | Pipeline 'customers' [file]: input=100, valid=100, rejected=0, inserted=0, updated=100, errors={}
+2027-01-01 18:55:14 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:55:14 | INFO     | pipeline | Upserted core.products: input=50, deduped=50, inserted=0, updated=50
+2027-01-01 18:55:14 | INFO     | pipeline | Pipeline 'products' [file]: input=50, valid=50, rejected=0, inserted=0, updated=50, errors={}
+2027-01-01 18:55:14 | INFO     | pipeline | Saved RAW API artifact for 'orders': /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw/session08_both_run2/orders.json (6 pages, 600 records)
+2027-01-01 18:55:14 | INFO     | pipeline | Fetched 'orders' (/orders): 600 records across 6 page(s) (updated_after=None)
+2027-01-01 18:55:15 | INFO     | pipeline | Upserted core.orders: input=600, deduped=600, inserted=0, updated=600
+2027-01-01 18:55:15 | INFO     | pipeline | Pipeline 'orders' [api]: input=600, valid=600, rejected=0, inserted=0, updated=600, errors={}
+2027-01-01 18:55:15 | INFO     | pipeline | Saved RAW API artifact for 'order_items': /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw/session08_both_run2/order_items.json (16 pages, 1533 records)
+2027-01-01 18:55:15 | INFO     | pipeline | Fetched 'order_items' (/order-items): 1533 records across 16 page(s) (updated_after=None)
+2027-01-01 18:55:15 | INFO     | pipeline | Upserted core.order_items: input=1533, deduped=1533, inserted=0, updated=1533
+2027-01-01 18:55:15 | INFO     | pipeline | Pipeline 'order_items' [api]: input=1533, valid=1533, rejected=0, inserted=0, updated=1533, errors={}
+2027-01-01 18:55:15 | INFO     | pipeline | Saved RAW API artifact for 'payments': /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw/session08_both_run2/payments.json (6 pages, 536 records)
+2027-01-01 18:55:15 | INFO     | pipeline | Fetched 'payments' (/payments): 536 records across 6 page(s) (updated_after=None)
+2027-01-01 18:55:16 | INFO     | pipeline | Upserted core.payments: input=536, deduped=536, inserted=0, updated=536
+2027-01-01 18:55:16 | INFO     | pipeline | Pipeline 'payments' [api]: input=536, valid=536, rejected=0, inserted=0, updated=536, errors={}
+2027-01-01 18:55:16 | INFO     | pipeline | Updated latest DQ report alias at /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/data_quality_report.csv
+2027-01-01 18:55:16 | INFO     | pipeline | Saved DQ report to /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/dq_report_session08_both_run2.csv (run_id=session08_both_run2, total_input=2819, total_valid=2819, total_rejected=0)
+2027-01-01 18:55:16 | INFO     | pipeline | Saved checkpoint state to /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata/pipeline_state.json (run_id=session08_both_run2, status=success)
+2027-01-01 18:55:16 | INFO     | pipeline | Starting Data Mart refresh using /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/sql/student/04_data_mart.sql (22 statements) | counts_before={'dim_date': 365, 'dim_customer': 1050, 'dim_product': 520, 'dim_payment_method': 5, 'dim_order_status': 5, 'fact_sales': 14250} | kpis_before={'total_completed_orders': 4241, 'active_customers': 998, 'total_units_sold': 14180, 'gross_revenue': 55642590000.0, 'total_discount': 3197317000.0, 'total_net_revenue': 52445273000.0, 'total_cogs': 39337676000.0, 'total_gross_profit': 13107597000.0, 'gross_margin_pct': 24.99, 'aov': 12366251.59}
+2027-01-01 18:55:16 | INFO     | pipeline | Completed Data Mart refresh | counts_after={'dim_date': 365, 'dim_customer': 1050, 'dim_product': 520, 'dim_payment_method': 5, 'dim_order_status': 5, 'fact_sales': 14250} | kpis_after={'total_completed_orders': 4241, 'active_customers': 998, 'total_units_sold': 14180, 'gross_revenue': 55642590000.0, 'total_discount': 3197317000.0, 'total_net_revenue': 52445273000.0, 'total_cogs': 39337676000.0, 'total_gross_profit': 13107597000.0, 'gross_margin_pct': 24.99, 'aov': 12366251.59} | reconciliation_passed=True
+2027-01-01 18:55:16 | INFO     | pipeline | Completed Session 8 daily pipeline run_id=session08_both_run2 | report=/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/dq_report_session08_both_run2.csv | checkpoint=/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata/pipeline_state.json | mart_refreshed=True
+2027-01-01 18:55:31 | INFO     | pipeline | Starting Session 8 daily pipeline run_id=session08_dirty_check | source=file | input_dir=data/dirty/day_2026-07-02 | refresh=False | use_watermark=True | upsert=True
+2027-01-01 18:55:31 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://localhost:8000", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:55:31 | INFO     | pipeline | Database ping succeeded: 1
+2027-01-01 18:55:31 | INFO     | pipeline | Read customers_daily.csv: 40 rows, 10 columns
+2027-01-01 18:55:31 | INFO     | pipeline | Upserted core.customers: input=35, deduped=35, inserted=0, updated=35
+2027-01-01 18:55:31 | INFO     | pipeline | Pipeline 'customers' [file]: input=40, valid=35, rejected=5, inserted=0, updated=35, errors={'DUPLICATE_PK': 2, 'INVALID_EMAIL': 1, 'INVALID_STATUS': 1, 'MISSING_FULL_NAME': 1}
+2027-01-01 18:55:31 | INFO     | pipeline | Read products_daily.csv: 30 rows, 9 columns
+2027-01-01 18:55:31 | INFO     | pipeline | Upserted core.products: input=26, deduped=26, inserted=0, updated=26
+2027-01-01 18:55:31 | INFO     | pipeline | Pipeline 'products' [file]: input=30, valid=26, rejected=4, inserted=0, updated=26, errors={'DUPLICATE_PK': 2, 'INVALID_CATEGORY_FK': 1, 'NEGATIVE_PRICE': 1}
+2027-01-01 18:55:31 | INFO     | pipeline | Read orders_daily.csv: 100 rows, 10 columns
+2027-01-01 18:55:31 | INFO     | pipeline | Upserted core.orders: input=95, deduped=95, inserted=0, updated=95
+2027-01-01 18:55:31 | INFO     | pipeline | Pipeline 'orders' [file]: input=100, valid=95, rejected=5, inserted=0, updated=95, errors={'DUPLICATE_PK': 2, 'INVALID_CUSTOMER_FK': 1, 'INVALID_ORDER_DATE': 1, 'INVALID_STATUS': 1}
+2027-01-01 18:55:31 | INFO     | pipeline | Read order_items_daily.csv: 220 rows, 9 columns
+2027-01-01 18:55:32 | INFO     | pipeline | Upserted core.order_items: input=216, deduped=216, inserted=0, updated=216
+2027-01-01 18:55:32 | INFO     | pipeline | Pipeline 'order_items' [file]: input=220, valid=216, rejected=4, inserted=0, updated=216, errors={'INVALID_ORDER_FK': 1, 'INVALID_PRODUCT_FK': 1, 'INVALID_QUANTITY': 1, 'NEGATIVE_DISCOUNT': 1}
+2027-01-01 18:55:32 | INFO     | pipeline | Read payments_daily.json: 90 rows, 9 columns
+2027-01-01 18:55:32 | INFO     | pipeline | Upserted core.payments: input=86, deduped=86, inserted=0, updated=86
+2027-01-01 18:55:32 | INFO     | pipeline | Pipeline 'payments' [file]: input=90, valid=86, rejected=4, inserted=0, updated=86, errors={'INVALID_ORDER_FK': 1, 'INVALID_PAYMENT_STATUS': 1, 'NEGATIVE_AMOUNT': 1, 'PAYMENT_BEFORE_ORDER': 1}
+2027-01-01 18:55:32 | INFO     | pipeline | Updated latest DQ report alias at /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/data_quality_report.csv
+2027-01-01 18:55:32 | INFO     | pipeline | Saved DQ report to /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/dq_report_session08_dirty_check.csv (run_id=session08_dirty_check, total_input=480, total_valid=458, total_rejected=22)
+2027-01-01 18:55:32 | INFO     | pipeline | Completed Session 8 daily pipeline run_id=session08_dirty_check | report=/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/dq_report_session08_dirty_check.csv | checkpoint=None | mart_refreshed=False
+2027-01-01 18:55:33 | INFO     | pipeline | Starting Session 8 daily pipeline run_id=daily_both_20270101_185533 | source=both | input_dir=data/incremental/day_2026-07-01 | refresh=True | use_watermark=True | upsert=True
+2027-01-01 18:55:33 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://localhost:8000", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:55:33 | INFO     | pipeline | API health check succeeded: {'status': 'ok'}
+2027-01-01 18:55:33 | INFO     | pipeline | Database ping succeeded: 1
+2027-01-01 18:55:33 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:55:33 | INFO     | pipeline | Upserted core.customers: input=100, deduped=100, inserted=0, updated=100
+2027-01-01 18:55:33 | INFO     | pipeline | Pipeline 'customers' [file]: input=100, valid=100, rejected=0, inserted=0, updated=100, errors={}
+2027-01-01 18:55:33 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:55:33 | INFO     | pipeline | Upserted core.products: input=50, deduped=50, inserted=0, updated=50
+2027-01-01 18:55:33 | INFO     | pipeline | Pipeline 'products' [file]: input=50, valid=50, rejected=0, inserted=0, updated=50, errors={}
+2027-01-01 18:55:33 | INFO     | pipeline | Saved RAW API artifact for 'orders': /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw/daily_both_20270101_185533/orders.json (1 pages, 0 records)
+2027-01-01 18:55:33 | INFO     | pipeline | Fetched 'orders' (/orders): 0 records across 1 page(s) (updated_after=2026-07-02T01:44:00+07:00)
+2027-01-01 18:55:33 | INFO     | pipeline | Pipeline 'orders' [api]: input=0, valid=0, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:55:33 | INFO     | pipeline | Saved RAW API artifact for 'order_items': /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw/daily_both_20270101_185533/order_items.json (1 pages, 0 records)
+2027-01-01 18:55:33 | INFO     | pipeline | Fetched 'order_items' (/order-items): 0 records across 1 page(s) (updated_after=2026-07-01T22:59:00+07:00)
+2027-01-01 18:55:33 | INFO     | pipeline | Pipeline 'order_items' [api]: input=0, valid=0, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:55:33 | INFO     | pipeline | Saved RAW API artifact for 'payments': /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw/daily_both_20270101_185533/payments.json (1 pages, 0 records)
+2027-01-01 18:55:33 | INFO     | pipeline | Fetched 'payments' (/payments): 0 records across 1 page(s) (updated_after=2026-07-02T03:22:00+07:00)
+2027-01-01 18:55:33 | INFO     | pipeline | Pipeline 'payments' [api]: input=0, valid=0, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:55:33 | INFO     | pipeline | Updated latest DQ report alias at /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/data_quality_report.csv
+2027-01-01 18:55:33 | INFO     | pipeline | Saved DQ report to /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/dq_report_daily_both_20270101_185533.csv (run_id=daily_both_20270101_185533, total_input=150, total_valid=150, total_rejected=0)
+2027-01-01 18:55:33 | INFO     | pipeline | Saved checkpoint state to /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata/pipeline_state.json (run_id=daily_both_20270101_185533, status=success)
+2027-01-01 18:55:33 | INFO     | pipeline | Starting Data Mart refresh using /Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/sql/student/04_data_mart.sql (22 statements) | counts_before={'dim_date': 365, 'dim_customer': 1050, 'dim_product': 520, 'dim_payment_method': 5, 'dim_order_status': 5, 'fact_sales': 14250} | kpis_before={'total_completed_orders': 4241, 'active_customers': 998, 'total_units_sold': 14180, 'gross_revenue': 55642590000.0, 'total_discount': 3197317000.0, 'total_net_revenue': 52445273000.0, 'total_cogs': 39337676000.0, 'total_gross_profit': 13107597000.0, 'gross_margin_pct': 24.99, 'aov': 12366251.59}
+2027-01-01 18:55:33 | INFO     | pipeline | Completed Data Mart refresh | counts_after={'dim_date': 365, 'dim_customer': 1050, 'dim_product': 520, 'dim_payment_method': 5, 'dim_order_status': 5, 'fact_sales': 14250} | kpis_after={'total_completed_orders': 4241, 'active_customers': 998, 'total_units_sold': 14180, 'gross_revenue': 55642590000.0, 'total_discount': 3197317000.0, 'total_net_revenue': 52445273000.0, 'total_cogs': 39337676000.0, 'total_gross_profit': 13107597000.0, 'gross_margin_pct': 24.99, 'aov': 12366251.59} | reconciliation_passed=True
+2027-01-01 18:55:33 | INFO     | pipeline | Completed Session 8 daily pipeline run_id=daily_both_20270101_185533 | report=/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports/dq_report_daily_both_20270101_185533.csv | checkpoint=/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata/pipeline_state.json | mart_refreshed=True
+2027-01-01 18:56:22 | INFO     | pipeline | API health check succeeded: {'status': 'ok'}
+2027-01-01 18:56:22 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:56:22 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:56:22 | INFO     | pipeline | Read orders_daily.csv: 600 rows, 10 columns
+2027-01-01 18:56:22 | INFO     | pipeline | Read order_items_daily.csv: 1533 rows, 9 columns
+2027-01-01 18:56:22 | INFO     | pipeline | Read payments_daily.json: 536 rows, 9 columns
+2027-01-01 18:56:22 | ERROR    | pipeline | Dataset file not found: /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_read_dataset_errors0/missing.csv
+2027-01-01 18:56:22 | ERROR    | pipeline | Failed to parse dataset file: /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_read_dataset_errors0/broken.json
+Traceback (most recent call last):
+  File "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/src/extract_files.py", line 33, in read_dataset
+    payload = json.load(fh)
+              ^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+2027-01-01 18:56:22 | INFO     | pipeline | Starting Session 5 ingestion & profiling for data/incremental/day_2026-07-01
+2027-01-01 18:56:22 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://localhost:8000", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:56:22 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:56:22 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:56:22 | INFO     | pipeline | Read orders_daily.csv: 600 rows, 10 columns
+2027-01-01 18:56:22 | INFO     | pipeline | Read order_items_daily.csv: 1533 rows, 9 columns
+2027-01-01 18:56:22 | INFO     | pipeline | Read payments_daily.json: 536 rows, 9 columns
+2027-01-01 18:56:22 | INFO     | pipeline | Dataset 'customers' profiled & normalized: rows=100, cols=10, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2027-01-01 18:56:22 | INFO     | pipeline | Dataset 'products' profiled & normalized: rows=50, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2027-01-01 18:56:22 | INFO     | pipeline | Dataset 'orders' profiled & normalized: rows=600, cols=10, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2027-01-01 18:56:22 | INFO     | pipeline | Dataset 'order_items' profiled & normalized: rows=1533, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2027-01-01 18:56:22 | INFO     | pipeline | Dataset 'payments' profiled & normalized: rows=536, cols=9, missing_raw=0, missing_norm=0, dup_raw=0, dup_norm=0
+2027-01-01 18:56:22 | INFO     | pipeline | Saved profiling report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_normalize_does_not_modify0/profile.json
+2027-01-01 18:56:22 | ERROR    | pipeline | API authentication failed for http://mock.local/orders (HTTP 401): Invalid API key
+2027-01-01 18:56:22 | ERROR    | pipeline | API client error for http://mock.local/orders (HTTP 400, params={'page': 1, 'page_size': 100, 'updated_after': 'not-a-date'}): updated_after must be ISO 8601
+2027-01-01 18:56:22 | WARNING  | pipeline | Transient network error for http://mock.local/orders (attempt 1/3): read timed out; retrying in 0.25s
+2027-01-01 18:56:22 | WARNING  | pipeline | Retryable API HTTP error for http://mock.local/orders (HTTP 503, attempt 2/3): Service unavailable; retrying in 0.50s
+2027-01-01 18:56:22 | INFO     | pipeline | Fetched 'orders' (/orders): 1 records across 1 page(s) (updated_after=None)
+2027-01-01 18:56:22 | WARNING  | pipeline | Retryable API HTTP error for http://mock.local/orders (HTTP 502, attempt 1/3): Bad gateway; retrying in 0.50s
+2027-01-01 18:56:22 | WARNING  | pipeline | Retryable API HTTP error for http://mock.local/orders (HTTP 502, attempt 2/3): Bad gateway; retrying in 1.00s
+2027-01-01 18:56:22 | ERROR    | pipeline | API request failed after 3/3 attempts for http://mock.local/orders (HTTP 502): Bad gateway
+2027-01-01 18:56:22 | INFO     | pipeline | Saved RAW API artifact for 'order_items': /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pagination_fetches_until_0/test_run_001/order_items.json (2 pages, 3 records)
+2027-01-01 18:56:22 | INFO     | pipeline | Fetched 'order_items' (/order-items): 3 records across 2 page(s) (updated_after=None)
+2027-01-01 18:56:22 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_checkpoint_watermark_is_m0/pipeline_state.json (run_id=run_1, status=success)
+2027-01-01 18:56:22 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_checkpoint_watermark_is_m0/pipeline_state.json (run_id=run_2_failed, status=failed)
+2027-01-01 18:56:22 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_checkpoint_watermark_is_m0/pipeline_state.json (run_id=run_3_older, status=success)
+2027-01-01 18:56:22 | INFO     | pipeline | API health check succeeded: {'status': 'ok'}
+2027-01-01 18:56:22 | ERROR    | pipeline | API authentication failed for http://localhost:8000/orders (HTTP 401): Invalid API key
+2027-01-01 18:56:22 | INFO     | pipeline | Fetched 'customers' (/customers): 100 records across 1 page(s) (updated_after=None)
+2027-01-01 18:56:22 | INFO     | pipeline | Fetched 'products' (/products): 50 records across 1 page(s) (updated_after=None)
+2027-01-01 18:56:22 | INFO     | pipeline | Fetched 'orders' (/orders): 600 records across 6 page(s) (updated_after=None)
+2027-01-01 18:56:22 | INFO     | pipeline | Fetched 'order_items' (/order-items): 1533 records across 16 page(s) (updated_after=None)
+2027-01-01 18:56:22 | INFO     | pipeline | Fetched 'payments' (/payments): 536 records across 6 page(s) (updated_after=None)
+2027-01-01 18:56:22 | INFO     | pipeline | Fetched 'orders' (/orders): 25 records across 3 page(s) (updated_after=2026-07-02T00:00:00+07:00)
+2027-01-01 18:56:23 | INFO     | pipeline | Upserted core.orders: input=600, deduped=600, inserted=0, updated=600
+2027-01-01 18:56:23 | INFO     | pipeline | Upserted core.orders: input=600, deduped=600, inserted=0, updated=600
+2027-01-01 18:56:23 | WARNING  | pipeline | Collapsed 1 duplicate PK row(s) in incoming batch for core.customers before upsert
+2027-01-01 18:56:23 | INFO     | pipeline | Upserted core.customers: input=2, deduped=1, inserted=1, updated=0
+2027-01-01 18:56:23 | WARNING  | pipeline | Collapsed 1 duplicate PK row(s) in incoming batch for core.customers before upsert
+2027-01-01 18:56:23 | INFO     | pipeline | Upserted core.customers: input=2, deduped=1, inserted=0, updated=1
+2027-01-01 18:56:23 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_build_report_writes_csv_a0/dq_report_test_run.csv (run_id=test_run, total_input=70, total_valid=61, total_rejected=9)
+2027-01-01 18:56:23 | INFO     | pipeline | Starting Session 7 DQ run_id=pytest_run on input_dir=data/dirty/day_2026-07-02 (upsert=False)
+2027-01-01 18:56:23 | INFO     | pipeline | Read customers_daily.csv: 40 rows, 10 columns
+2027-01-01 18:56:23 | INFO     | pipeline | Read products_daily.csv: 30 rows, 9 columns
+2027-01-01 18:56:23 | INFO     | pipeline | Read orders_daily.csv: 100 rows, 10 columns
+2027-01-01 18:56:23 | INFO     | pipeline | Read order_items_daily.csv: 220 rows, 9 columns
+2027-01-01 18:56:23 | INFO     | pipeline | Read payments_daily.json: 90 rows, 9 columns
+2027-01-01 18:56:23 | INFO     | pipeline | DQ 'customers': input=40, valid=35, rejected=5 (business=5, integrity=0) | errors={'DUPLICATE_PK': 2, 'INVALID_EMAIL': 1, 'INVALID_STATUS': 1, 'MISSING_FULL_NAME': 1}
+2027-01-01 18:56:23 | INFO     | pipeline | DQ 'products': input=30, valid=26, rejected=4 (business=3, integrity=1) | errors={'DUPLICATE_PK': 2, 'INVALID_CATEGORY_FK': 1, 'NEGATIVE_PRICE': 1}
+2027-01-01 18:56:24 | INFO     | pipeline | DQ 'orders': input=100, valid=95, rejected=5 (business=4, integrity=1) | errors={'DUPLICATE_PK': 2, 'INVALID_CUSTOMER_FK': 1, 'INVALID_ORDER_DATE': 1, 'INVALID_STATUS': 1}
+2027-01-01 18:56:24 | INFO     | pipeline | DQ 'order_items': input=220, valid=216, rejected=4 (business=2, integrity=2) | errors={'INVALID_ORDER_FK': 1, 'INVALID_PRODUCT_FK': 1, 'INVALID_QUANTITY': 1, 'NEGATIVE_DISCOUNT': 1}
+2027-01-01 18:56:24 | INFO     | pipeline | DQ 'payments': input=90, valid=86, rejected=4 (business=2, integrity=2) | errors={'INVALID_ORDER_FK': 1, 'INVALID_PAYMENT_STATUS': 1, 'NEGATIVE_AMOUNT': 1, 'PAYMENT_BEFORE_ORDER': 1}
+2027-01-01 18:56:24 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_dirty_batch_end_to_end_of0/reports/dq_report_pytest_run.csv (run_id=pytest_run, total_input=480, total_valid=458, total_rejected=22)
+2027-01-01 18:56:24 | INFO     | pipeline | Completed Session 7 DQ run_id=pytest_run | report=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_dirty_batch_end_to_end_of0/reports/dq_report_pytest_run.csv | reject_dir=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_dirty_batch_end_to_end_of0/reject/pytest_run | raw_unchanged=True
+2027-01-01 18:56:24 | INFO     | pipeline | Starting Session 8 daily pipeline run_id=unit_both_run | source=both | input_dir=data/incremental/day_2026-07-01 | refresh=False | use_watermark=True | upsert=False
+2027-01-01 18:56:24 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://mock.local", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:56:24 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:56:25 | INFO     | pipeline | Pipeline 'customers' [file]: input=100, valid=100, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:56:25 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:56:25 | INFO     | pipeline | Pipeline 'products' [file]: input=50, valid=50, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:56:25 | INFO     | pipeline | Pipeline 'orders' [api]: input=1, valid=1, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:56:25 | INFO     | pipeline | Pipeline 'order_items' [api]: input=1, valid=1, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:56:25 | INFO     | pipeline | Pipeline 'payments' [api]: input=1, valid=1, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:56:25 | INFO     | pipeline | Updated latest DQ report alias at /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pipeline_dependency_order0/reports/data_quality_report.csv
+2027-01-01 18:56:25 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pipeline_dependency_order0/reports/dq_report_unit_both_run.csv (run_id=unit_both_run, total_input=153, total_valid=153, total_rejected=0)
+2027-01-01 18:56:25 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pipeline_dependency_order0/metadata/pipeline_state.json (run_id=unit_both_run, status=success)
+2027-01-01 18:56:25 | INFO     | pipeline | Completed Session 8 daily pipeline run_id=unit_both_run | report=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pipeline_dependency_order0/reports/dq_report_unit_both_run.csv | checkpoint=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pipeline_dependency_order0/metadata/pipeline_state.json | mart_refreshed=False
+2027-01-01 18:56:25 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pipeline_empty_incrementa0/metadata/pipeline_state.json (run_id=prev_run, status=success)
+2027-01-01 18:56:25 | INFO     | pipeline | Starting Session 8 daily pipeline run_id=empty_inc_run | source=both | input_dir=data/incremental/day_2026-07-01 | refresh=False | use_watermark=True | upsert=False
+2027-01-01 18:56:25 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://mock.local", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:56:25 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:56:25 | INFO     | pipeline | Pipeline 'customers' [file]: input=100, valid=100, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:56:25 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:56:25 | INFO     | pipeline | Pipeline 'products' [file]: input=50, valid=50, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:56:25 | INFO     | pipeline | Pipeline 'orders' [api]: input=0, valid=0, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:56:25 | INFO     | pipeline | Pipeline 'order_items' [api]: input=0, valid=0, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:56:25 | INFO     | pipeline | Pipeline 'payments' [api]: input=0, valid=0, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:56:25 | INFO     | pipeline | Updated latest DQ report alias at /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pipeline_empty_incrementa0/reports/data_quality_report.csv
+2027-01-01 18:56:25 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pipeline_empty_incrementa0/reports/dq_report_empty_inc_run.csv (run_id=empty_inc_run, total_input=150, total_valid=150, total_rejected=0)
+2027-01-01 18:56:25 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pipeline_empty_incrementa0/metadata/pipeline_state.json (run_id=empty_inc_run, status=success)
+2027-01-01 18:56:25 | INFO     | pipeline | Completed Session 8 daily pipeline run_id=empty_inc_run | report=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pipeline_empty_incrementa0/reports/dq_report_empty_inc_run.csv | checkpoint=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pipeline_empty_incrementa0/metadata/pipeline_state.json | mart_refreshed=False
+2027-01-01 18:56:26 | INFO     | pipeline | Saved checkpoint state to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pipeline_does_not_advance0/metadata/pipeline_state.json (run_id=good_run, status=success)
+2027-01-01 18:56:26 | INFO     | pipeline | Starting Session 8 daily pipeline run_id=failed_run | source=both | input_dir=data/incremental/day_2026-07-01 | refresh=False | use_watermark=True | upsert=False
+2027-01-01 18:56:26 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://mock.local", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:56:26 | INFO     | pipeline | Read customers_daily.csv: 100 rows, 10 columns
+2027-01-01 18:56:26 | INFO     | pipeline | Pipeline 'customers' [file]: input=100, valid=100, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:56:26 | INFO     | pipeline | Read products_daily.csv: 50 rows, 9 columns
+2027-01-01 18:56:26 | INFO     | pipeline | Pipeline 'products' [file]: input=50, valid=50, rejected=0, inserted=0, updated=0, errors={}
+2027-01-01 18:56:27 | INFO     | pipeline | Starting Session 8 daily pipeline run_id=unit_dirty | source=file | input_dir=data/dirty/day_2026-07-02 | refresh=False | use_watermark=True | upsert=False
+2027-01-01 18:56:27 | INFO     | pipeline | Loaded config: {"root": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform", "database_url": "postgresql+psycopg://de_user:***@localhost:5432/ecommerce", "api_url": "http://localhost:8000", "api_key": "***", "raw_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/raw", "reject_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/data/reject", "metadata_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/metadata", "report_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/reports", "log_dir": "/Users/manhdd/Documents/Learn/DE-2026/ecommerce-data-platform/logs"}
+2027-01-01 18:56:27 | INFO     | pipeline | Read customers_daily.csv: 40 rows, 10 columns
+2027-01-01 18:56:27 | INFO     | pipeline | Pipeline 'customers' [file]: input=40, valid=35, rejected=5, inserted=0, updated=0, errors={'DUPLICATE_PK': 2, 'INVALID_EMAIL': 1, 'INVALID_STATUS': 1, 'MISSING_FULL_NAME': 1}
+2027-01-01 18:56:27 | INFO     | pipeline | Read products_daily.csv: 30 rows, 9 columns
+2027-01-01 18:56:27 | INFO     | pipeline | Pipeline 'products' [file]: input=30, valid=26, rejected=4, inserted=0, updated=0, errors={'DUPLICATE_PK': 2, 'INVALID_CATEGORY_FK': 1, 'NEGATIVE_PRICE': 1}
+2027-01-01 18:56:27 | INFO     | pipeline | Read orders_daily.csv: 100 rows, 10 columns
+2027-01-01 18:56:27 | INFO     | pipeline | Pipeline 'orders' [file]: input=100, valid=95, rejected=5, inserted=0, updated=0, errors={'DUPLICATE_PK': 2, 'INVALID_CUSTOMER_FK': 1, 'INVALID_ORDER_DATE': 1, 'INVALID_STATUS': 1}
+2027-01-01 18:56:27 | INFO     | pipeline | Read order_items_daily.csv: 220 rows, 9 columns
+2027-01-01 18:56:27 | INFO     | pipeline | Pipeline 'order_items' [file]: input=220, valid=216, rejected=4, inserted=0, updated=0, errors={'INVALID_ORDER_FK': 1, 'INVALID_PRODUCT_FK': 1, 'INVALID_QUANTITY': 1, 'NEGATIVE_DISCOUNT': 1}
+2027-01-01 18:56:27 | INFO     | pipeline | Read payments_daily.json: 90 rows, 9 columns
+2027-01-01 18:56:27 | INFO     | pipeline | Pipeline 'payments' [file]: input=90, valid=86, rejected=4, inserted=0, updated=0, errors={'INVALID_ORDER_FK': 1, 'INVALID_PAYMENT_STATUS': 1, 'NEGATIVE_AMOUNT': 1, 'PAYMENT_BEFORE_ORDER': 1}
+2027-01-01 18:56:27 | INFO     | pipeline | Updated latest DQ report alias at /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pipeline_dirty_batch_quar0/reports/data_quality_report.csv
+2027-01-01 18:56:27 | INFO     | pipeline | Saved DQ report to /private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pipeline_dirty_batch_quar0/reports/dq_report_unit_dirty.csv (run_id=unit_dirty, total_input=480, total_valid=458, total_rejected=22)
+2027-01-01 18:56:27 | INFO     | pipeline | Completed Session 8 daily pipeline run_id=unit_dirty | report=/private/var/folders/xk/9c_04c5521v6zv0mqh0g2hv40000gn/T/pytest-of-manhdd/pytest-4/test_pipeline_dirty_batch_quar0/reports/dq_report_unit_dirty.csv | checkpoint=None | mart_refreshed=False

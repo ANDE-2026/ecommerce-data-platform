@@ -1,0 +1,6 @@
+run_id,dataset,source,input_rows,valid_rows,rejected_rows,reject_rate,invariant_ok,error_breakdown
+session08_file_run1,customers,file,100,100,0,0.0,True,
+session08_file_run1,products,file,50,50,0,0.0,True,
+session08_file_run1,orders,file,600,600,0,0.0,True,
+session08_file_run1,order_items,file,1533,1533,0,0.0,True,
+session08_file_run1,payments,file,536,536,0,0.0,True,

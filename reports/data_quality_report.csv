@@ -1,0 +1,6 @@
+run_id,dataset,source,input_rows,valid_rows,rejected_rows,reject_rate,invariant_ok,error_breakdown
+daily_both_20270101_185533,customers,file,100,100,0,0.0,True,
+daily_both_20270101_185533,products,file,50,50,0,0.0,True,
+daily_both_20270101_185533,orders,api,0,0,0,0.0,True,
+daily_both_20270101_185533,order_items,api,0,0,0,0.0,True,
+daily_both_20270101_185533,payments,api,0,0,0,0.0,True,

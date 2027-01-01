@@ -1,0 +1,6 @@
+run_id,dataset,source,input_rows,valid_rows,rejected_rows,reject_rate,invariant_ok,error_breakdown
+session08_dirty_check,customers,file,40,35,5,0.125,True,DUPLICATE_PK:2; INVALID_EMAIL:1; INVALID_STATUS:1; MISSING_FULL_NAME:1
+session08_dirty_check,products,file,30,26,4,0.133333,True,DUPLICATE_PK:2; INVALID_CATEGORY_FK:1; NEGATIVE_PRICE:1
+session08_dirty_check,orders,file,100,95,5,0.05,True,DUPLICATE_PK:2; INVALID_CUSTOMER_FK:1; INVALID_ORDER_DATE:1; INVALID_STATUS:1
+session08_dirty_check,order_items,file,220,216,4,0.018182,True,INVALID_ORDER_FK:1; INVALID_PRODUCT_FK:1; INVALID_QUANTITY:1; NEGATIVE_DISCOUNT:1
+session08_dirty_check,payments,file,90,86,4,0.044444,True,INVALID_ORDER_FK:1; INVALID_PAYMENT_STATUS:1; NEGATIVE_AMOUNT:1; PAYMENT_BEFORE_ORDER:1
